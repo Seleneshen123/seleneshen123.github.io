@@ -1,0 +1,288 @@
+{
+  "generatedBy": "scripts/render-stl/render.mjs",
+  "generatedAt": "2026-12-14T05:38:51.214Z",
+  "units": "mm (STL), Z-up converted to Y-up for rendering",
+  "background": "transparent",
+  "renders": [
+    {
+      "file": "token_coin_top.png",
+      "path": "/assets/renders/token_coin_top.png",
+      "width": 512,
+      "height": 512,
+      "view": "top (orthographic, straight down)",
+      "sources": [
+        "Cocoa_Quest_Complete_STL_Pack/03_Remaining_Components/single_parts/coin.stl"
+      ]
+    },
+    {
+      "file": "token_coin_3q.png",
+      "path": "/assets/renders/token_coin_3q.png",
+      "width": 512,
+      "height": 512,
+      "view": "3/4 (orthographic, azimuth 28deg, elevation 40deg)",
+      "sources": [
+        "Cocoa_Quest_Complete_STL_Pack/03_Remaining_Components/single_parts/coin.stl"
+      ]
+    },
+    {
+      "file": "token_farm_top.png",
+      "path": "/assets/renders/token_farm_top.png",
+      "width": 512,
+      "height": 512,
+      "view": "top (orthographic, straight down)",
+      "sources": [
+        "Cocoa_Quest_Complete_STL_Pack/03_Remaining_Components/single_parts/farm.stl"
+      ]
+    },
+    {
+      "file": "token_farm_3q.png",
+      "path": "/assets/renders/token_farm_3q.png",
+      "width": 512,
+      "height": 512,
+      "view": "3/4 (orthographic, azimuth 28deg, elevation 40deg)",
+      "sources": [
+        "Cocoa_Quest_Complete_STL_Pack/03_Remaining_Components/single_parts/farm.stl"
+      ]
+    },
+    {
+      "file": "token_waste_bin_top.png",
+      "path": "/assets/renders/token_waste_bin_top.png",
+      "width": 512,
+      "height": 512,
+      "view": "top (orthographic, straight down)",
+      "sources": [
+        "Cocoa_Quest_Complete_STL_Pack/03_Remaining_Components/single_parts/waste_bin.stl"
+      ]
+    },
+    {
+      "file": "token_waste_bin_3q.png",
+      "path": "/assets/renders/token_waste_bin_3q.png",
+      "width": 512,
+      "height": 512,
+      "view": "3/4 (orthographic, azimuth 28deg, elevation 40deg)",
+      "sources": [
+        "Cocoa_Quest_Complete_STL_Pack/03_Remaining_Components/single_parts/waste_bin.stl"
+      ]
+    },
+    {
+      "file": "token_seedling_top.png",
+      "path": "/assets/renders/token_seedling_top.png",
+      "width": 512,
+      "height": 512,
+      "view": "top (orthographic, straight down)",
+      "sources": [
+        "Cocoa_Quest_Complete_STL_Pack/03_Remaining_Components/single_parts/seedling.stl"
+      ]
+    },
+    {
+      "file": "token_seedling_3q.png",
+      "path": "/assets/renders/token_seedling_3q.png",
+      "width": 512,
+      "height": 512,
+      "view": "3/4 (orthographic, azimuth 28deg, elevation 40deg)",
+      "sources": [
+        "Cocoa_Quest_Complete_STL_Pack/03_Remaining_Components/single_parts/seedling.stl"
+      ]
+    },
+    {
+      "file": "token_package_top.png",
+      "path": "/assets/renders/token_package_top.png",
+      "width": 512,
+      "height": 512,
+      "view": "top (orthographic, straight down)",
+      "sources": [
+        "Cocoa_Quest_Complete_STL_Pack/03_Remaining_Components/single_parts/package.stl"
+      ]
+    },
+    {
+      "file": "token_package_3q.png",
+      "path": "/assets/renders/token_package_3q.png",
+      "width": 512,
+      "height": 512,
+      "view": "3/4 (orthographic, azimuth 28deg, elevation 40deg)",
+      "sources": [
+        "Cocoa_Quest_Complete_STL_Pack/03_Remaining_Components/single_parts/package.stl"
+      ]
+    },
+    {
+      "file": "token_milk_bottle_top.png",
+      "path": "/assets/renders/token_milk_bottle_top.png",
+      "width": 512,
+      "height": 512,
+      "view": "top (orthographic, straight down)",
+      "sources": [
+        "Cocoa_Quest_Complete_STL_Pack/03_Remaining_Components/single_parts/milk_bottle.stl"
+      ]
+    },
+    {
+      "file": "token_milk_bottle_3q.png",
+      "path": "/assets/renders/token_milk_bottle_3q.png",
+      "width": 512,
+      "height": 512,
+      "view": "3/4 (orthographic, azimuth 28deg, elevation 40deg)",
+      "sources": [
+        "Cocoa_Quest_Complete_STL_Pack/03_Remaining_Components/single_parts/milk_bottle.stl"
+      ]
+    },
+    {
+      "file": "token_dark_chocolate_top.png",
+      "path": "/assets/renders/token_dark_chocolate_top.png",
+      "width": 512,
+      "height": 512,
+      "view": "top (orthographic, straight down)",
+      "sources": [
+        "Cocoa_Quest_Complete_STL_Pack/03_Remaining_Components/single_parts/dark_chocolate_vote.stl"
+      ]
+    },
+    {
+      "file": "token_dark_chocolate_3q.png",
+      "path": "/assets/renders/token_dark_chocolate_3q.png",
+      "width": 512,
+      "height": 512,
+      "view": "3/4 (orthographic, azimuth 28deg, elevation 40deg)",
+      "sources": [
+        "Cocoa_Quest_Complete_STL_Pack/03_Remaining_Components/single_parts/dark_chocolate_vote.stl"
+      ]
+    },
+    {
+      "file": "bar_milk.png",
+      "path": "/assets/renders/bar_milk.png",
+      "width": 768,
+      "height": 768,
+      "view": "3/4 (orthographic, azimuth 30deg, elevation 40deg)",
+      "sources": [
+        "Cocoa_Quest_Complete_STL_Pack/03_Remaining_Components/single_parts/milk_chocolate_bar.stl"
+      ]
+    },
+    {
+      "file": "bar_dark.png",
+      "path": "/assets/renders/bar_dark.png",
+      "width": 768,
+      "height": 768,
+      "view": "3/4 (orthographic, azimuth 30deg, elevation 40deg)",
+      "sources": [
+        "Cocoa_Quest_Complete_STL_Pack/03_Remaining_Components/single_parts/dark_chocolate_bar.stl"
+      ]
+    },
+    {
+      "file": "packaging.png",
+      "path": "/assets/renders/packaging.png",
+      "width": 768,
+      "height": 768,
+      "view": "3/4 (orthographic, azimuth 30deg, elevation 40deg)",
+      "sources": [
+        "Cocoa_Quest_Complete_STL_Pack/03_Remaining_Components/single_parts/husk_packaging.stl"
+      ]
+    },
+    {
+      "file": "packaging_with_milk.png",
+      "path": "/assets/renders/packaging_with_milk.png",
+      "width": 768,
+      "height": 768,
+      "view": "3/4 (orthographic, azimuth 30deg, elevation 40deg)",
+      "sources": [
+        "Cocoa_Quest_Complete_STL_Pack/03_Remaining_Components/single_parts/husk_packaging.stl",
+        "Cocoa_Quest_Complete_STL_Pack/03_Remaining_Components/single_parts/milk_chocolate_bar.stl"
+      ]
+    },
+    {
+      "file": "packaging_with_dark.png",
+      "path": "/assets/renders/packaging_with_dark.png",
+      "width": 768,
+      "height": 768,
+      "view": "3/4 (orthographic, azimuth 30deg, elevation 40deg)",
+      "sources": [
+        "Cocoa_Quest_Complete_STL_Pack/03_Remaining_Components/single_parts/husk_packaging.stl",
+        "Cocoa_Quest_Complete_STL_Pack/03_Remaining_Components/single_parts/dark_chocolate_bar.stl"
+      ]
+    },
+    {
+      "file": "pod_closed.png",
+      "path": "/assets/renders/pod_closed.png",
+      "width": 768,
+      "height": 768,
+      "view": "3/4 (orthographic, azimuth 30deg, elevation 35deg)",
+      "sources": [
+        "Cocoa_Quest_Complete_STL_Pack/01_Cocoa_Pod/Cocoa_Pod_Base_Optimized.stl",
+        "Cocoa_Quest_Complete_STL_Pack/01_Cocoa_Pod/Cocoa_Pod_Lid_Optimized.stl"
+      ]
+    },
+    {
+      "file": "pod_open.png",
+      "path": "/assets/renders/pod_open.png",
+      "width": 768,
+      "height": 768,
+      "view": "3/4 (orthographic, azimuth 25deg, elevation 42deg)",
+      "sources": [
+        "Cocoa_Quest_Complete_STL_Pack/01_Cocoa_Pod/Cocoa_Pod_Base_Optimized.stl",
+        "Cocoa_Quest_Complete_STL_Pack/01_Cocoa_Pod/Cocoa_Bean_Cluster_Optimized.stl",
+        "Cocoa_Quest_Complete_STL_Pack/01_Cocoa_Pod/Cocoa_Pod_Lid_Optimized.stl"
+      ]
+    },
+    {
+      "file": "pod_base_with_beans.png",
+      "path": "/assets/renders/pod_base_with_beans.png",
+      "width": 768,
+      "height": 768,
+      "view": "3/4 (orthographic, azimuth 25deg, elevation 42deg)",
+      "sources": [
+        "Cocoa_Quest_Complete_STL_Pack/01_Cocoa_Pod/Cocoa_Pod_Base_Optimized.stl",
+        "Cocoa_Quest_Complete_STL_Pack/01_Cocoa_Pod/Cocoa_Bean_Cluster_Optimized.stl"
+      ]
+    },
+    {
+      "file": "bean_cluster.png",
+      "path": "/assets/renders/bean_cluster.png",
+      "width": 768,
+      "height": 768,
+      "view": "3/4 (orthographic, azimuth 30deg, elevation 38deg)",
+      "sources": [
+        "Cocoa_Quest_Complete_STL_Pack/01_Cocoa_Pod/Cocoa_Bean_Cluster_Optimized.stl"
+      ]
+    },
+    {
+      "file": "voting_tray.png",
+      "path": "/assets/renders/voting_tray.png",
+      "width": 1200,
+      "height": 500,
+      "view": "3/4 (orthographic, azimuth 0deg, elevation 48deg)",
+      "sources": [
+        "Cocoa_Quest_Complete_STL_Pack/02_Game_Box/voting_tray.stl"
+      ]
+    },
+    {
+      "file": "voting_tray_with_tokens.png",
+      "path": "/assets/renders/voting_tray_with_tokens.png",
+      "width": 1200,
+      "height": 500,
+      "view": "3/4 (orthographic, azimuth 0deg, elevation 48deg)",
+      "sources": [
+        "Cocoa_Quest_Complete_STL_Pack/02_Game_Box/voting_tray.stl",
+        "Cocoa_Quest_Complete_STL_Pack/03_Remaining_Components/single_parts/waste_bin.stl",
+        "Cocoa_Quest_Complete_STL_Pack/03_Remaining_Components/single_parts/seedling.stl",
+        "Cocoa_Quest_Complete_STL_Pack/03_Remaining_Components/single_parts/package.stl"
+      ]
+    },
+    {
+      "file": "game_box.png",
+      "path": "/assets/renders/game_box.png",
+      "width": 768,
+      "height": 768,
+      "view": "3/4 (orthographic, azimuth 30deg, elevation 35deg)",
+      "sources": [
+        "Cocoa_Quest_Complete_STL_Pack/02_Game_Box/box_base.stl",
+        "Cocoa_Quest_Complete_STL_Pack/02_Game_Box/board_lid.stl"
+      ]
+    },
+    {
+      "file": "product_board.png",
+      "path": "/assets/renders/product_board.png",
+      "width": 768,
+      "height": 768,
+      "view": "3/4 (orthographic, azimuth 20deg, elevation 50deg)",
+      "sources": [
+        "Cocoa_Quest_Complete_STL_Pack/02_Game_Box/board_lid.stl"
+      ]
+    }
+  ]
+}

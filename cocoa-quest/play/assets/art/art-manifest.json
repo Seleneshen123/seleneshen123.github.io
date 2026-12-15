@@ -1,0 +1,488 @@
+{
+  "generated": "2026-12-14T05:31:42.548Z",
+  "stlPack": "Cocoa_Quest_Complete_STL_Pack",
+  "items": [
+    {
+      "id": "comic-1",
+      "source": "ChildLabor.jpg",
+      "crop": {
+        "left": 51,
+        "top": 64,
+        "width": 898,
+        "height": 1368
+      },
+      "output": "assets/art/comic-1.webp",
+      "width": 898,
+      "height": 1368,
+      "note": "Comic panel 1: a child leaves home with an adult"
+    },
+    {
+      "id": "comic-2",
+      "source": "ChildLabor.jpg",
+      "crop": {
+        "left": 997,
+        "top": 64,
+        "width": 896,
+        "height": 1368
+      },
+      "output": "assets/art/comic-2.webp",
+      "width": 896,
+      "height": 1368,
+      "note": "Comic panel 2: a child carries a heavy sack near a facility"
+    },
+    {
+      "id": "comic-3",
+      "source": "ChildLabor.jpg",
+      "crop": {
+        "left": 1945,
+        "top": 64,
+        "width": 895,
+        "height": 1368
+      },
+      "output": "assets/art/comic-3.webp",
+      "width": 895,
+      "height": 1368,
+      "note": "Comic panel 3: illustrative \"$1/day\" wage"
+    },
+    {
+      "id": "comic-4",
+      "source": "ChildLabor.jpg",
+      "crop": {
+        "left": 2898,
+        "top": 64,
+        "width": 896,
+        "height": 1368
+      },
+      "output": "assets/art/comic-4.webp",
+      "width": 896,
+      "height": 1368,
+      "note": "Comic panel 4: chocolate on a store shelf"
+    },
+    {
+      "id": "cycle-diagram",
+      "source": "Cycle.png",
+      "crop": {
+        "left": 84,
+        "top": 14,
+        "width": 369,
+        "height": 323
+      },
+      "output": "assets/art/cycle-diagram.webp",
+      "width": 369,
+      "height": 323,
+      "note": "Cocoa cycle diagram"
+    },
+    {
+      "id": "harvest",
+      "source": "Cycle.png",
+      "crop": {
+        "left": 31,
+        "top": 409,
+        "width": 169,
+        "height": 230
+      },
+      "output": "assets/art/harvest.webp",
+      "width": 169,
+      "height": 230,
+      "note": "Farmer harvesting cocoa pods"
+    },
+    {
+      "id": "pod-open",
+      "source": "Cycle.png",
+      "crop": {
+        "left": 214,
+        "top": 468,
+        "width": 204,
+        "height": 165
+      },
+      "output": "assets/art/pod-open.webp",
+      "width": 204,
+      "height": 165,
+      "note": "Opened cocoa pod with beans"
+    },
+    {
+      "id": "bean-to-bar",
+      "source": "Cycle.png",
+      "crop": {
+        "left": 430,
+        "top": 494,
+        "width": 505,
+        "height": 145
+      },
+      "output": "assets/art/bean-to-bar.webp",
+      "width": 505,
+      "height": 145,
+      "note": "Beans → factory → chocolate"
+    },
+    {
+      "id": "beans",
+      "source": "Cycle.png",
+      "crop": {
+        "left": 432,
+        "top": 545,
+        "width": 117,
+        "height": 68
+      },
+      "output": "assets/art/beans.webp",
+      "width": 117,
+      "height": 68,
+      "note": "Cocoa beans"
+    },
+    {
+      "id": "factory",
+      "source": "Cycle.png",
+      "crop": {
+        "left": 598,
+        "top": 508,
+        "width": 145,
+        "height": 109
+      },
+      "output": "assets/art/factory.webp",
+      "width": 145,
+      "height": 109,
+      "note": "Chocolate factory"
+    },
+    {
+      "id": "chocolate",
+      "source": "Cycle.png",
+      "crop": {
+        "left": 794,
+        "top": 512,
+        "width": 135,
+        "height": 121
+      },
+      "output": "assets/art/chocolate.webp",
+      "width": 135,
+      "height": 121,
+      "note": "Chocolate bar"
+    },
+    {
+      "id": "husks-fresh",
+      "source": "Cycle.png",
+      "crop": {
+        "left": 34,
+        "top": 651,
+        "width": 277,
+        "height": 190
+      },
+      "output": "assets/art/husks-fresh.webp",
+      "width": 277,
+      "height": 190,
+      "note": "Fresh cocoa pod husks"
+    },
+    {
+      "id": "husks-discarded",
+      "source": "Cycle.png",
+      "crop": {
+        "left": 314,
+        "top": 654,
+        "width": 314,
+        "height": 187
+      },
+      "output": "assets/art/husks-discarded.webp",
+      "width": 314,
+      "height": 187,
+      "note": "Discarded, decaying husks"
+    },
+    {
+      "id": "explorer",
+      "source": "MakingKit.jpg",
+      "crop": {
+        "left": 14,
+        "top": 1316,
+        "width": 603,
+        "height": 835
+      },
+      "output": "assets/art/explorer.webp",
+      "width": 603,
+      "height": 835,
+      "note": "Young explorer with a map"
+    },
+    {
+      "id": "treasure-chest",
+      "source": "MakingKit.jpg",
+      "crop": {
+        "left": 2995,
+        "top": 1560,
+        "width": 371,
+        "height": 541
+      },
+      "output": "assets/art/treasure-chest.webp",
+      "width": 371,
+      "height": 541,
+      "note": "Treasure chest with chocolate"
+    },
+    {
+      "id": "kit-chocolate",
+      "source": "MakingKit.jpg",
+      "crop": {
+        "left": 2331,
+        "top": 200,
+        "width": 230,
+        "height": 241
+      },
+      "output": "assets/art/kit-chocolate.webp",
+      "width": 230,
+      "height": 241,
+      "note": "Chocolate pieces"
+    },
+    {
+      "id": "kit-nibs",
+      "source": "MakingKit.jpg",
+      "crop": {
+        "left": 2560,
+        "top": 260,
+        "width": 181,
+        "height": 161
+      },
+      "output": "assets/art/kit-nibs.webp",
+      "width": 181,
+      "height": 161,
+      "note": "Cacao nibs"
+    },
+    {
+      "id": "cocoa-branch",
+      "source": "MakingKit.jpg",
+      "crop": {
+        "left": 2930,
+        "top": 980,
+        "width": 441,
+        "height": 581
+      },
+      "output": "assets/art/cocoa-branch.webp",
+      "width": 441,
+      "height": 581,
+      "note": "Cocoa branch with pods"
+    },
+    {
+      "id": "fact-pods",
+      "source": "MakingKit2.jpg",
+      "crop": {
+        "left": 1645,
+        "top": 258,
+        "width": 401,
+        "height": 251
+      },
+      "output": "assets/art/fact-pods.webp",
+      "width": 401,
+      "height": 251,
+      "note": "Cocoa pods"
+    },
+    {
+      "id": "fact-beans-chocolate",
+      "source": "MakingKit2.jpg",
+      "crop": {
+        "left": 1046,
+        "top": 552,
+        "width": 393,
+        "height": 145
+      },
+      "output": "assets/art/fact-beans-chocolate.webp",
+      "width": 393,
+      "height": 145,
+      "note": "Beans become chocolate"
+    },
+    {
+      "id": "fact-husk",
+      "source": "MakingKit2.jpg",
+      "crop": {
+        "left": 1608,
+        "top": 780,
+        "width": 461,
+        "height": 337
+      },
+      "output": "assets/art/fact-husk.webp",
+      "width": 461,
+      "height": 337,
+      "note": "Cocoa pod husk by-product"
+    },
+    {
+      "id": "seed-starter",
+      "source": "MakingKit2.jpg",
+      "crop": {
+        "left": 130,
+        "top": 1525,
+        "width": 771,
+        "height": 366
+      },
+      "output": "assets/art/seed-starter.webp",
+      "width": 771,
+      "height": 366,
+      "note": "Husk reused as a seed starter"
+    },
+    {
+      "id": "treasure-holder",
+      "source": "MakingKit2.jpg",
+      "crop": {
+        "left": 972,
+        "top": 1560,
+        "width": 769,
+        "height": 331
+      },
+      "output": "assets/art/treasure-holder.webp",
+      "width": 769,
+      "height": 331,
+      "note": "Husk reused as a treasure holder"
+    },
+    {
+      "id": "leaves",
+      "source": "MakingKit2.jpg",
+      "crop": {
+        "left": 1790,
+        "top": 1812,
+        "width": 401,
+        "height": 347
+      },
+      "output": "assets/art/leaves.webp",
+      "width": 401,
+      "height": 347,
+      "note": "Cocoa leaves (decoration)"
+    },
+    {
+      "id": "stl-tokens",
+      "source": "STL_Preview.jpg",
+      "crop": {
+        "left": 630,
+        "top": 150,
+        "width": 721,
+        "height": 116
+      },
+      "output": "assets/art/stl-tokens.webp",
+      "width": 721,
+      "height": 116,
+      "note": "Seven voting token silhouettes"
+    },
+    {
+      "id": "stl-products",
+      "source": "STL_Preview.jpg",
+      "crop": {
+        "left": 650,
+        "top": 585,
+        "width": 716,
+        "height": 186
+      },
+      "output": "assets/art/stl-products.webp",
+      "width": 716,
+      "height": 186,
+      "note": "Chocolate bars and packaging"
+    },
+    {
+      "id": "stl-organizer",
+      "source": "STL_Preview.jpg",
+      "crop": {
+        "left": 170,
+        "top": 1000,
+        "width": 661,
+        "height": 616
+      },
+      "output": "assets/art/stl-organizer.webp",
+      "width": 661,
+      "height": 616,
+      "note": "Token organizer"
+    },
+    {
+      "id": "stl-lower-box",
+      "source": "STL_Preview.jpg",
+      "crop": {
+        "left": 1190,
+        "top": 975,
+        "width": 621,
+        "height": 651
+      },
+      "output": "assets/art/stl-lower-box.webp",
+      "width": 621,
+      "height": 651,
+      "note": "Lower storage box"
+    },
+    {
+      "id": "stl-tray",
+      "source": "STL_Preview.jpg",
+      "crop": {
+        "left": 715,
+        "top": 1840,
+        "width": 571,
+        "height": 159
+      },
+      "output": "assets/art/stl-tray.webp",
+      "width": 571,
+      "height": 159,
+      "note": "Voting tray with tokens"
+    },
+    {
+      "id": "stl-box-closed",
+      "source": "Cocoa_Quest_Complete_STL_Pack/02_Game_Box/Assembly_Preview.jpg",
+      "crop": {
+        "left": 150,
+        "top": 100,
+        "width": 661,
+        "height": 511
+      },
+      "output": "assets/art/stl-box-closed.webp",
+      "width": 661,
+      "height": 511,
+      "note": "Closed game box"
+    },
+    {
+      "id": "stl-product-board",
+      "source": "Cocoa_Quest_Complete_STL_Pack/02_Game_Box/Assembly_Preview.jpg",
+      "crop": {
+        "left": 1110,
+        "top": 120,
+        "width": 661,
+        "height": 516
+      },
+      "output": "assets/art/stl-product-board.webp",
+      "width": 661,
+      "height": 516,
+      "note": "Lid as shared product board"
+    },
+    {
+      "id": "stl-trays-nested",
+      "source": "Cocoa_Quest_Complete_STL_Pack/02_Game_Box/Assembly_Preview.jpg",
+      "crop": {
+        "left": 160,
+        "top": 860,
+        "width": 641,
+        "height": 611
+      },
+      "output": "assets/art/stl-trays-nested.webp",
+      "width": 641,
+      "height": 611,
+      "note": "Voting trays nested in box"
+    },
+    {
+      "id": "stl-bean-cluster",
+      "source": "Cocoa_Quest_Complete_STL_Pack/01_Cocoa_Pod/Cocoa_Bean_Cluster_Preview.png",
+      "crop": {
+        "left": 40,
+        "top": 100,
+        "width": 621,
+        "height": 331
+      },
+      "output": "assets/art/stl-bean-cluster.webp",
+      "width": 621,
+      "height": 331,
+      "note": "Bean cluster model"
+    },
+    {
+      "id": "stl-pod-half",
+      "source": "Cocoa_Quest_Complete_STL_Pack/01_Cocoa_Pod/Cocoa_Bean_Cluster_Preview.png",
+      "crop": {
+        "left": 710,
+        "top": 60,
+        "width": 690,
+        "height": 361
+      },
+      "output": "assets/art/stl-pod-half.webp",
+      "width": 690,
+      "height": 361,
+      "note": "Pod half holding the bean cluster"
+    },
+    {
+      "id": "app-icon",
+      "source": "Cycle.png",
+      "output": "assets/icons/app-icon.png",
+      "note": "Generated icon: original pod illustration on a cocoa tile"
+    }
+  ]
+}
