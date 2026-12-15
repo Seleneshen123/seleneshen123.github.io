@@ -373,3 +373,80 @@ main#main { padding-top: var(--bar); }
 @media (min-width: 1024px) { .tx-study { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .page--threshold .work-body .prose + .prose { margin-top: 1rem; }
 @media (min-width: 1024px) { .page--threshold .section--railed > .prose + .prose { margin-top: 0; } }
+
+/* ---- Contribution labels ------------------------------------------------
+   One treatment on every project page. Square, quiet and not clickable, so
+   they never read as the round filter chips above them. */
+.clabels { grid-column: 1 / -1; margin: 0 0 1.6rem; }
+.work-head .chips + .clabels { margin-top: -0.4rem; }
+.clabels-k { margin: 0 0 .55rem; font: 500 .6rem/1 var(--font-mono); letter-spacing: .2em; text-transform: uppercase; color: var(--ink-faint); }
+.clabels-list { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; padding: 0; list-style: none; }
+.clabels-list li { display: inline-flex; align-items: center; gap: .5rem; padding: .34rem .66rem .32rem .58rem; border: 1px solid var(--line); background: rgba(205,182,127,.05); color: var(--ink-soft); font: 500 .63rem/1.5 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+.clabels-list li::before { content: ""; width: 5px; height: 5px; background: var(--accent); flex: none; }
+.work-head--split .work-head-main .clabels { margin: 1.1rem 0 0; }
+/* The same labels, with what each one meant, in a page's contribution section. */
+.contrib-list { margin: 0; padding: 0; display: grid; gap: 1.15rem; }
+.contrib-list > div { display: grid; gap: .45rem; padding-top: 1.05rem; border-top: 1px solid var(--line); }
+.contrib-list dt { display: inline-flex; align-items: center; gap: .55rem; font: 500 .66rem/1.4 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink); }
+.contrib-list dt::before { content: ""; width: 5px; height: 5px; background: var(--accent); flex: none; }
+.contrib-list dd { margin: 0; color: var(--ink-soft); line-height: 1.65; }
+@media (min-width: 768px) { .contrib-list > div { grid-template-columns: minmax(11rem, 15rem) 1fr; column-gap: var(--col-gap); } .contrib-list dt { align-self: start; padding-top: .2rem; } }
+
+/* ---- Embedded game ------------------------------------------------------
+   Progressive: the screenshot and the new-tab link are the page without
+   JavaScript and on narrow screens; chapter.js swaps in the live game where
+   there is room for its 16:9 layout. */
+.game-embed { position: relative; }
+.game-stage { position: relative; aspect-ratio: 16 / 9; background: #120d0a; border: 1px solid var(--line); overflow: hidden; }
+.game-stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #120d0a; }
+.game-stage .game-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.game-embed.is-embedded .game-poster { visibility: hidden; }
+.game-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; margin-top: .9rem; }
+.game-bar .figcap { margin: 0; flex: 1 1 18rem; }
+.game-bar .worklinks { margin: 0; grid-column: auto; }
+.game-embed [data-game-fullscreen] { cursor: pointer; background: transparent; line-height: inherit; }
+.game-embed:not(.is-embedded) [data-game-fullscreen] { display: none; }
+.game-msg { margin: .8rem 0 0; color: var(--ink-muted); font-size: .84rem; line-height: 1.55; }
+.game-msg[hidden] { display: none; }
+.game-embed .game-narrow { display: block; }
+.game-embed.is-embedded .game-narrow { display: none; }
+
+/* ---- Status columns (implemented / in development / planned) ------------ */
+.status-cols { display: grid; gap: 1.4rem var(--col-gap); margin: 0; padding: 0; list-style: none; }
+@media (min-width: 900px) { .status-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.status-cols > li { padding-top: 1rem; border-top: 1px solid var(--line-strong); }
+.status-cols h3 { margin: 0 0 .75rem; font: 500 .66rem/1.4 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
+.status-cols h3 span { color: var(--accent); margin-right: .5rem; }
+.status-cols ul { margin: 0; padding-left: 1.05rem; color: var(--ink-soft); font-size: .92rem; line-height: 1.6; }
+.status-cols li li + li { margin-top: .35rem; }
+
+/* ---- Scroll cue ---------------------------------------------------------
+   A quiet hint that the page continues. It appears once, pulses a few times,
+   then rests; the first deliberate downward scroll fades it out for good. */
+.scroll-cue { position: fixed; z-index: 50; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); translate: -50% 8px; display: grid; justify-items: center; gap: .45rem; padding: .6rem 1rem .5rem; pointer-events: none; opacity: 0; transition: opacity .7s var(--ease-c2) .9s, translate .7s var(--ease-c2) .9s; }
+.scroll-cue.is-on { opacity: 1; translate: -50% 0; }
+.scroll-cue.is-gone { opacity: 0; translate: -50% 6px; transition-delay: 0s; transition-duration: .45s; }
+.scroll-cue-t { font: 500 .6rem/1 var(--font-mono); letter-spacing: .22em; text-transform: uppercase; color: var(--ink-muted); text-shadow: 0 0 12px rgba(10,11,13,.9); }
+.scroll-cue svg { width: 14px; height: 14px; color: var(--accent); }
+.scroll-cue.is-on .scroll-cue-t { animation: cue-pulse 2.8s ease-in-out 1.6s 5; }
+.scroll-cue.is-on svg { animation: cue-pulse 2.8s ease-in-out 1.6s 5, cue-drift 2.8s ease-in-out 1.6s 5; }
+@keyframes cue-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+@keyframes cue-drift { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+@media (max-width: 480px) { .scroll-cue-t { font-size: .56rem; letter-spacing: .16em; } }
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue, .scroll-cue.is-gone { transition: none; translate: -50% 0; }
+  .scroll-cue.is-on .scroll-cue-t, .scroll-cue.is-on svg { animation: none; }
+}
+.game-embed .game-live { display: none; }
+.game-embed.is-embedded .game-live { display: inline; }
+/* Cocoa Quest: the structural illustration sits beside its part list on wide screens. */
+.cq-structure { display: grid; gap: 1.2rem var(--col-gap); align-items: center; }
+.cq-structure .media-frame { display: grid; place-items: center; padding: clamp(.8rem, 2vw, 1.6rem); background: #f1ece3; }
+.cq-structure img { width: auto; max-width: 100%; max-height: min(82vh, 900px); height: auto; display: block; }
+@media (min-width: 1024px) { .cq-structure { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+.cq-parts { margin: 0; padding-left: 1.2rem; color: var(--ink-soft); line-height: 1.6; }
+.cq-parts li + li { margin-top: .45rem; }
+.cq-parts li::marker { color: var(--accent); font-family: var(--font-mono); font-size: .8em; }
+/* In-page links (e.g. "Play on this page") land below the fixed chapter bar. */
+.c2 .work-body section[id] { scroll-margin-top: calc(var(--bar, 64px) + 1rem); }
+.page--cocoa .prose > h3:not(:first-child) { margin-top: clamp(1.8rem, 4vh, 2.4rem); }

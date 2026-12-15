@@ -176,3 +176,50 @@ Visually, the tops of the letters, the card's first fragments and a faint beam s
   - Video: plays, seeks (to 2:30); `preload="metadata"`, no autoplay.
   - Lightbox: 6/6 images open at 1280×720; Escape closes and focus returns to the thumbnail.
   - Tag filter: Narrative Design shows 4 projects, including Threshold.
+
+---
+
+# Cocoa Quest revision and contribution labels (2026-12-15, not yet released)
+- **Sync first:** PRs #14 and #15 had changed `main` directly (web build at `/cocoa-quest/play/`, rewritten Cocoa Quest page, 30 assets). Those changes were copied back into the source (commit e46bf0a) and a production build was confirmed byte-identical to `origin/main` before any new work.
+- **Cocoa Quest page, new order:**
+  1. Header: overview, contribution labels, status.
+  2. The exploded structural illustration of the game box.
+  3. The embedded web game.
+  4. Game mechanics and learning design.
+  5. Optional physical experience and open-source resources, with an Implemented / In development / Planned list.
+  6. Biomaterials.
+  7. Prototyping and iteration.
+  8. Status and next steps.
+  - Then My Contribution, Team & Attribution and References.
+  - Nothing was deleted: the title card moved to Team & Attribution and the Biodesign Challenge notice into Status.
+- **Wording rules:**
+  - Open source is described as the intended direction (no remote, no license, no downloads exist).
+  - The fully browser-based core game, evidence cards and the physical activities are marked as planned.
+  - Learning outcomes are aims, not results.
+  - No experimental material is described as edible, food-safe or heat-safe.
+  - The lemon juice step is "a simulation of acidity changes, not actual microbial fermentation".
+- **Embed** (`[data-game-embed]` in `chapter.js`):
+  - Progressive enhancement. Without JavaScript, or where the stage is narrower than 860 px (phones, small tablets), the page shows the main-menu screenshot and an "Open in a new tab" link.
+  - Otherwise the iframe is created when the stage comes within 600 px of the viewport.
+  - If the frame's document has no `#root`, or nothing loads within 30 s, the screenshot comes back with a message.
+  - Fullscreen button uses the Fullscreen API and is removed where it is unsupported.
+  - The frame carries `data-no-chapter`.
+- **Scroll cue** (`chapter.js` and `.scroll-cue` in `c2.css`):
+  - Shown on chapter pages and on detail pages that opt in with `<main data-scroll-cue>` (Cocoa Quest only), when the page is taller than 1.5 viewports and loads at the top.
+  - Text "Scroll to explore the next section" plus a chevron. It pulses five times, then rests.
+  - Dismissed for good on the first wheel down, ArrowDown, PageDown, Space or End, a 24 px swipe up, a scroll past 60 px, or focus moving into an iframe.
+  - `aria-hidden`, no pointer events. Static under reduced motion.
+- **Contribution labels:**
+  - `.clabels` in all 16 project page headers; Cocoa Quest also has `dl.contrib-list` in its body.
+  - Evidence is in `CONTRIBUTION_INVENTORY.md`; anything uncertain is in `CONTRIBUTION_REVIEW_CHECKLIST.md`.
+  - No role line or credit was changed.
+- **Game project checklist:** `docs/cocoa-quest/DEVELOPMENT_CHECKLIST.md`. `E:\CocoaQuest` was only read, never modified.
+- **Checks:**
+  - Parity, sources vs build: 163 media, 0 regressions.
+  - Link check: 1020 internal references, 0 broken.
+  - Chapter test passes with no errors.
+  - Cocoa Quest at 375, 768, 1024 and 1440 px: no horizontal overflow.
+  - Embed: loads, and clicks, wheel and keys inside the game never navigate.
+  - Fallback verified with a broken URL.
+  - Scroll cue: dismissal by keyboard, touch and scroll verified; static under emulated reduced motion.
+  - Fullscreen could not be verified automatically (headless Chrome refuses it).

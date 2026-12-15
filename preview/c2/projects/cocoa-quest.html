@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Cocoa Quest: Beyond the Bar — Caiyi Shen</title>
-<meta name="description" content="Cocoa Quest: Beyond the Bar, a semi-cooperative educational tabletop game about sustainable chocolate production, with bioplastic components and a browser-based digital companion. ARTG 5000 team project, Northeastern University.">
+<meta name="description" content="Cocoa Quest: Beyond the Bar, an educational strategy game about sustainable chocolate production, built on negotiation, secret objectives and evidence-based argument. Playable in the browser, with an optional physical extension planned. ARTG 5000 team project, Northeastern University.">
 
 <meta name="theme-color" content="#0a0b0d">
 <meta name="robots" content="noindex">
@@ -29,7 +29,7 @@
 </div>
 <div class="c2-rail" aria-hidden="true"><i></i><i></i><i class="is-on"></i><i></i><i></i><i></i></div>
 <div class="c2-atmos" aria-hidden="true"></div>
-<main id="main" class="page--cocoa">
+<main id="main" class="page--cocoa" data-scroll-cue>
     <nav class="backnav" aria-label="Breadcrumb">
       <a class="back-link" href="../game-design.html#featured"><span class="arrow" aria-hidden="true">&larr;</span> Back to Game Design Projects</a>
     </nav>
@@ -37,70 +37,227 @@
     <header class="work-head">
       <p class="eyebrow">Featured Work</p>
       <h1>Cocoa Quest: Beyond the Bar</h1>
-      <p class="work-line">Play the decisions behind chocolate. A sustainability education game about how chocolate is made, what its by-products can become, and the people and choices along the supply chain.</p>
+      <p class="work-line">An educational strategy game about how chocolate is made, who makes it, and what its by-products can become. Four players run one chocolate company. Each has a private objective, and every production decision has to be argued for and won.</p>
       <ul class="chips">
         <li><a class="chip" href="../game-design.html#tag=game-design" data-tag="game-design">Game Design</a></li>
         <li><a class="chip" href="../game-design.html#tag=tabletop" data-tag="tabletop">Tabletop</a></li>
       </ul>
+      <div class="clabels">
+        <p class="clabels-k" id="clabels-title">My contributions</p>
+        <ul class="clabels-list" aria-labelledby="clabels-title">
+          <li>Project Leadership</li>
+          <li>Game Design</li>
+          <li>Experience Design</li>
+          <li>Structural Design</li>
+          <li>Biomaterials R&amp;D</li>
+          <li>Concept Illustration</li>
+        </ul>
+      </div>
       <dl class="factbar">
         <div><dt>Course</dt><dd>ARTG 5000 &mdash; Critical Making for Adaptive Futures, Fall 2026</dd></div>
         <div><dt>My role</dt><dd>Group Leader / Experiment Lead / Tabletop Game Designer</dd></div>
         <div><dt>Format</dt><dd>Team project</dd></div>
-        <div><dt>Status</dt><dd>Prototype 2: tabletop game, bioplastic components and web companion</dd></div>
+        <div><dt>Status</dt><dd>Prototype 2. Web companion playable; physical extension and open-source release planned</dd></div>
       </dl>
       <p class="worklinks">
-        <a class="worklink is-primary" href="../cocoa-quest/play/" target="_blank" rel="noopener">Launch Web App <span aria-hidden="true">&#8599;</span></a>
+        <a class="worklink is-primary" href="../cocoa-quest/play/" target="_blank" rel="noopener">Open the game in a new tab <span aria-hidden="true">&#8599;</span></a>
+        <a class="worklink" href="#play">Play on this page <span aria-hidden="true">&darr;</span></a>
       </p>
     </header>
 
-    <figure class="work-hero work-hero--compact">
-      <img src="../../../assets/projects/cocoa-quest/cover-960.webp" srcset="../../../assets/projects/cocoa-quest/cover-640.webp 640w, ../../../assets/projects/cocoa-quest/cover-960.webp 960w, ../../../assets/projects/cocoa-quest/cover-1280.webp 1280w, ../../../assets/projects/cocoa-quest/cover-1823.webp 1823w" sizes="(min-width: 960px) 860px, 90vw" alt="Cocoa Quest title card: the title in golden-brown rounded letters, the tagline 'From Chocolate Waste to a Playful Biomaterial Experience', and the team names Binghe Yi, Caiyi Shen and Rinka Zhong, on a white and pale-blue background with hand-drawn shells, starfish and bubbles." width="1823" height="1361" loading="eager" fetchpriority="high" decoding="async">
-    </figure>
-
     <div class="work-body">
 
-      <section class="section--railed" id="overview">
-        <h2>Overview</h2>
+      <section class="section--railed" id="structure">
+        <h2>The Modular Game Box</h2>
+        <div class="prose prose--measure">
+          <p>The whole game packs into one modular box, with a separate layer for each group of components.</p>
+        </div>
+        <figure class="media cq-structure">
+          <div class="media-frame">
+            <img src="../../../assets/projects/cocoa-quest/game-box-exploded-illustration-1000.webp" srcset="../../../assets/projects/cocoa-quest/game-box-exploded-illustration-600.webp 600w, ../../../assets/projects/cocoa-quest/game-box-exploded-illustration-1000.webp 1000w, ../../../assets/projects/cocoa-quest/game-box-exploded-illustration-1600.webp 1600w" sizes="(min-width: 1600px) 660px, (min-width: 1024px) 50vw, 90vw" alt="Exploded structural illustration of the Cocoa Quest game box, on a cream background. From top to bottom: a square board lid divided into four quadrants; numbered voting trays, each with four square slots; a token organizer filled with coloured vote tokens, including gold coin tokens, green sprout tokens, blue tokens, and cream and copper tokens; and a deep brown box base holding chocolate bars and orange cocoa pods in separate compartments." width="1600" height="2178" loading="eager" fetchpriority="high" decoding="async">
+          </div>
+          <figcaption>
+            <ol class="cq-parts">
+              <li><strong>Board lid.</strong></li>
+              <li><strong>Voting trays.</strong> For the private votes on each product.</li>
+              <li><strong>Token organizer.</strong> Holds the vote tokens.</li>
+              <li><strong>Box base.</strong> Holds the chocolate bars, packaging and cocoa pods.</li>
+            </ol>
+            <p class="figcap">Exploded structural illustration of the game box. Illustration and structural design: Caiyi Shen.</p>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="section--railed" id="play">
+        <h2>Play in the Browser</h2>
+        <div class="prose prose--measure">
+          <p>The current build of the Cocoa Quest Companion (version 1.2.1) runs below. It needs no installation or account, works in English and Simplified Chinese, and keeps saved games only in this browser.</p>
+          <p>In this version the screen acts as the game master for the physical prototype. It deals the secret objectives, tells the story between rounds, records the votes and scores the game, while players cast their votes with tokens and trays on the table. Every screen can be explored without the box. A mode that lets the whole core game be played in the browser, with no physical set, is the intended direction.</p>
+        </div>
+        <div class="media game-embed" data-game-embed="../cocoa-quest/play/" data-game-title="Cocoa Quest Companion, playable web app" data-no-chapter>
+          <div class="game-stage">
+            <img class="game-poster" src="../../../assets/projects/cocoa-quest/companion-main-menu-1400.webp" srcset="../../../assets/projects/cocoa-quest/companion-main-menu-800.webp 800w, ../../../assets/projects/cocoa-quest/companion-main-menu-1400.webp 1400w" sizes="(min-width: 1600px) 1440px, 90vw" alt="The Cocoa Quest Companion main menu: an open orange cocoa pod with pale beans on a dark brown background, the title Cocoa Quest with its Chinese name, the line 'Every chocolate has a story', New Game and Continue buttons, and links to How to Play, Settings, the language switch and Sources." width="1400" height="788" loading="lazy" decoding="async">
+          </div>
+          <div class="game-bar">
+            <p class="figcap"><span class="game-narrow">The game&rsquo;s main menu. The game is laid out for a laptop or desktop screen (16:9); on a phone or small tablet, open it in a new tab.</span><span class="game-live">The live game. Fullscreen gives the intended 16:9 view; press Esc to leave it.</span></p>
+            <p class="worklinks">
+              <button type="button" class="worklink" data-game-fullscreen>Fullscreen</button>
+              <a class="worklink is-primary" href="../cocoa-quest/play/" target="_blank" rel="noopener">Open in a new tab <span aria-hidden="true">&#8599;</span></a>
+            </p>
+          </div>
+          <p class="game-msg" role="status" hidden></p>
+        </div>
+      </section>
+
+      <section class="section--railed" id="learning-design">
+        <h2>Game Mechanics &amp; Learning Design</h2>
         <div class="prose prose--lead">
-          <p>Cocoa Quest is a semi-cooperative educational tabletop game exploring sustainable chocolate production through collective decision-making, biomaterials, and an interactive digital companion.</p>
+          <p>Players learn by arguing a case, not by answering questions. Each player is a director of the same chocolate company, with a private objective that may pull against everyone else&rsquo;s, and every production decision has to be won by persuasion.</p>
         </div>
         <div class="prose prose--measure">
-          <p>The project looks at cocoa from several directions at once: how chocolate is produced, what cocoa by-products can become as biomaterials, how packaging could be more sustainable, and the ethical and environmental problems inside the cocoa supply chain.</p>
-          <p>It has moved through two prototypes. The first was an educational chocolate-making kit in biomaterial packaging. The second is the tabletop game: a modular game box, components cast in a gelatin bioplastic with a naturally colored wax coating, and a digital companion that runs in the browser. The page follows that order.</p>
-        </div>
-      </section>
+          <h3>Four rounds, four decisions</h3>
+          <p>The company makes four chocolate products. In each of the four rounds the players decide together how every product is made:</p>
+          <ol>
+            <li><strong>Sourcing:</strong> wholesale sourcing or a farm partnership.</li>
+            <li><strong>Husk reuse:</strong> disposal, composting or husk-based packaging.</li>
+            <li><strong>Formulation:</strong> milk chocolate or dark chocolate.</li>
+            <li><strong>Market:</strong> grocery, boutique, gift market or a special order (corporate gift, premium exhibition, grocery promotion or sustainable exhibition).</li>
+          </ol>
+          <p>Every decision follows the same rhythm: a private initial vote, a public reveal, discussion, and a final vote. In the companion the discussion is a timed board meeting, and promises made there are not binding. Each player holds exactly one Influence Token for the whole game, which makes their vote count twice in one final vote. Ties are settled by a tie-break authority that rotates between the players.</p>
 
-      <section class="section--railed" id="sustainability-ethics">
-        <h2>Sustainability &amp; Ethics</h2>
-        <div class="prose prose--measure">
-          <p>Most of a cocoa fruit is not chocolate: about 70&ndash;75% of its weight is pod husk [1]. The game asks what that by-product can become, through composting or husk-based packaging, instead of being thrown away, and its own components explore by-products as material.</p>
-          <p>Cocoa is also a labor story. In Ghana and C&ocirc;te d&rsquo;Ivoire, about 1.56 million children were in cocoa child labor in 2018/19 [2]. Original illustrated story interludes connect the game&rsquo;s choices to labor conditions and to the value of cocoa residues, so players weigh profit against farmer partnerships and waste reuse rather than being told the answer.</p>
-        </div>
-      </section>
+          <h3>Private objectives, shared company</h3>
+          <p>At the start, each player secretly chooses one of two objective cards. The six objectives pull in different directions: Profit Maximizer, Community Advocate, Zero Waste Advocate, Material Innovator, Brand Builder and Mass Market Operator. A Community Advocate wants farm partnerships and high-value markets; a Profit Maximizer wants a larger final budget. Neither can simply outvote the other.</p>
+          <p>The company also has to succeed as a whole. It needs a final budget of at least 14&nbsp;G, community support of at least 2, husk reuse of at least 2, and all four chocolates sold. If it fails, nobody wins, and the secret objectives are only scored once it succeeds. Players have to weigh what they want against what the company needs, and that is where sustainability, labor ethics and economic trade-offs meet.</p>
 
-      <section class="section--railed" id="my-contribution">
-        <h2>My Contribution</h2>
-        <div class="prose prose--wide prose--balanced">
+          <h3>Knowledge as a tool for persuasion</h3>
+          <p>There are no quizzes. What players know matters because it helps them convince the table. A player whose objective rewards investment in cocoa husk reuse, for example, has to explain what happens to discarded husks, which reuse options exist and why they are worth the cost, and then persuade the board to vote for them.</p>
+          <p>To build that case, players can draw on:</p>
           <ul>
-            <li>Leading and coordinating the group</li>
-            <li>Conducting the biomaterial experiments</li>
-            <li>Comparing gelatin-based material formulations and exploring mycelium-related options for physical game components</li>
-            <li>Testing and iterating the prototypes</li>
-            <li>Designing the educational tabletop game direction</li>
-            <li>Developing gameplay ideas that connect cocoa production, child labor, sustainability, and material reuse</li>
+            <li>the story interludes and background information in the game, which list their sources;</li>
+            <li>argument and evidence cards (planned; not yet in the game);</li>
+            <li>their own research;</li>
+            <li>what they learn from each other during negotiation.</li>
           </ul>
-          <p>Cocoa Quest is a team project. Where a piece of work on this page was made by a teammate, it is credited as such.</p>
+
+          <h3>Bluffing is allowed; inventing facts is not</h3>
+          <p>Players may conceal their objectives, bargain, and make promises they do not keep. That is strategy. Making up scientific facts is a different thing. The intent is that an argument is only as strong as the evidence behind it. Evidence-challenge mechanics, which would let players question a claim and ask for its source, are planned for a later version.</p>
+
+          <h3>What the design aims for</h3>
+          <p>The aim is active learning, critical thinking and evidence-based reasoning about the cocoa supply chain. These are design intentions. The game has not yet been playtested with real players or in a classroom, so no learning outcome is claimed here.</p>
+        </div>
+        <figure class="media">
+          <div class="jrow">
+            <figure class="media-frame" style="--ar: 1.778">
+              <img src="../../../assets/projects/cocoa-quest/companion-vote-1400.webp" srcset="../../../assets/projects/cocoa-quest/companion-vote-800.webp 800w, ../../../assets/projects/cocoa-quest/companion-vote-1400.webp 1400w, ../../../assets/projects/cocoa-quest/companion-vote-2000.webp 2000w" sizes="(min-width: 1600px) 700px, (min-width: 768px) 45vw, 90vw" alt="The first-vote screen of Round 1, Cocoa Sourcing: a grid of four players by four products, each cell showing the wholesale and farm partnership tokens with the chosen one highlighted, vote counts below, and the budget, community and husk reuse counters at the top." width="3840" height="2160" loading="lazy" decoding="async">
+            </figure>
+            <figure class="media-frame" style="--ar: 1.778">
+              <img src="../../../assets/projects/cocoa-quest/companion-results-1400.webp" srcset="../../../assets/projects/cocoa-quest/companion-results-800.webp 800w, ../../../assets/projects/cocoa-quest/companion-results-1400.webp 1400w, ../../../assets/projects/cocoa-quest/companion-results-2000.webp 2000w" sizes="(min-width: 1600px) 700px, (min-width: 768px) 45vw, 90vw" alt="The Company Success screen: four cards showing a final budget of 22 G, community support of 2, husk reuse of 4 and 4 chocolates sold, each marked as passing its target, with a button to reveal secret objectives." width="3840" height="2160" loading="lazy" decoding="async">
+            </figure>
+          </div>
+          <figcaption class="figcap">Entering the revealed votes for each product (left), and the end of a demonstration game, where the company meets every shared goal before any secret objective is scored (right).</figcaption>
+        </figure>
+
+        <div class="prose prose--measure">
+          <h3>Why cocoa</h3>
+          <p>Most of a cocoa fruit is not chocolate: about 70&ndash;75% of its weight is pod husk [1]. The game asks what that by-product can become, through composting or husk-based packaging, instead of being thrown away.</p>
+          <p>Cocoa is also a labor story. In Ghana and C&ocirc;te d&rsquo;Ivoire, about 1.56 million children were in cocoa child labor in 2018/19 [2]. Illustrated story interludes connect the game&rsquo;s choices to labor conditions and to the value of cocoa residues, so players weigh profit against farmer partnerships and waste reuse rather than being told the answer.</p>
         </div>
       </section>
 
-      <section class="section--railed" id="prototype-1">
-        <h2>Prototype 1 &mdash; Biomaterial Packaging</h2>
+      <section class="section--railed" id="physical-experience">
+        <h2>Optional Physical Experience &amp; Open-Source Resources</h2>
         <div class="prose prose--measure">
-          <p>Our first prototype, now complete, was an educational chocolate-making kit with biomaterial packaging. The packaging explored a gelatin-based bioplastic composite with ingredients such as glycerol, kaolin clay, coconut coir, and cacao nibs. A wax coating was explored for the inside.</p>
+          <p>The physical experience is planned as an optional extension. It will need updates to the game program, and none of the activities below is part of the current web app in this form. The full core game is meant to stay playable in the browser without any of them.</p>
+          <h3>Planned activities</h3>
+          <ol>
+            <li><strong>Opening the pod.</strong> Players open a physical cocoa pod model and take out bean-shaped components. The current prototype already has pods and beans; a guided version of this step is planned.</li>
+            <li><strong>Simulated fermentation acidity.</strong> A drop of lemon juice on a component coloured with red cabbage changes its colour, to simulate the acidity changes associated with cocoa fermentation. This is a simulation of acidity changes, not actual microbial fermentation.</li>
+            <li><strong>Molding.</strong> Moldable materials stand in for chocolate, so players can try the molding step by hand.</li>
+            <li><strong>By-products and material lifecycle.</strong> Players look at how cocoa by-products can be reused, and at where the game&rsquo;s own components come from and where they go after use.</li>
+          </ol>
+          <p>The browser game will eventually guide these activities step by step. None of the experimental biomaterials has been established as edible, food-safe or heat-safe, and none is described that way here.</p>
+          <p>The current companion already includes one related step: an optional demonstration in the fermentation round, using a natural pH indicator sample and a small drop of a prepared acidic solution. Tables without a sample can skip it.</p>
         </div>
-
+        <figure class="media">
+          <div class="media-frame">
+            <img src="../../../assets/projects/cocoa-quest/companion-indicator-1400.webp" srcset="../../../assets/projects/cocoa-quest/companion-indicator-800.webp 800w, ../../../assets/projects/cocoa-quest/companion-indicator-1400.webp 1400w, ../../../assets/projects/cocoa-quest/companion-indicator-2000.webp 2000w" sizes="(min-width: 1600px) 1440px, 90vw" alt="The Chemistry of Fermentation screen: an illustrated cocoa pod beside a dropper over a pink indicator spot, a scale from less acidic to more acidic, a short explanation, and three steps for the table." width="3840" height="2160" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="figcap">The optional natural pH indicator demonstration in the current companion. The colour change on screen is an illustration, not a measurement.</figcaption>
+        </figure>
         <div class="prose prose--measure">
-          <h3>Design</h3>
+          <h3>Open source: the intended direction</h3>
+          <p>Cocoa Quest is meant to become a fully open-source educational game. The plan is to publish the software and assets under suitable open licenses, and to offer downloadable component models, verified biomaterial recipes and fabrication instructions on the game&rsquo;s website.</p>
+          <p>None of this has been released yet. The source code is not public, no license has been chosen, and there are no downloads at the moment. The recipes on this page document the team&rsquo;s experiments; they are not verified fabrication instructions.</p>
+        </div>
+        <ul class="status-cols">
+          <li>
+            <h3><span>01</span>Implemented</h3>
+            <ul>
+              <li>Web companion, version 1.2.1, playable in the browser</li>
+              <li>Secret objectives chosen privately on a shared screen</li>
+              <li>Private vote, reveal, timed board meeting and final vote, with Influence Tokens and a rotating tie-break</li>
+              <li>Shared company goals and final scoring</li>
+              <li>Story interludes with narration, subtitles and sources</li>
+              <li>3D unboxing of the game box</li>
+              <li>Optional natural pH indicator demonstration</li>
+              <li>English and Simplified Chinese</li>
+            </ul>
+          </li>
+          <li>
+            <h3><span>02</span>In development</h3>
+            <ul>
+              <li>Bioplastic game components with a naturally coloured wax coating</li>
+              <li>Physical cocoa pod and bean components</li>
+              <li>Biomaterial formulations, through continuing experiments</li>
+            </ul>
+          </li>
+          <li>
+            <h3><span>03</span>Planned</h3>
+            <ul>
+              <li>Playing the whole core game in the browser, with no physical set</li>
+              <li>Argument and evidence cards, and evidence-challenge mechanics</li>
+              <li>Guided physical activities: pod opening, acidity simulation, molding, by-product reuse</li>
+              <li>Downloadable component models, verified recipes and fabrication instructions</li>
+              <li>Open-source licenses for software and assets</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section--railed" id="materials">
+        <h2>Biomaterials Research &amp; Formulation Experiments</h2>
+        <div class="prose prose--measure">
+          <p>The components are cast from a gelatin bioplastic: a bioplastic core with a naturally colored wax coating for moisture resistance and durability. The current recipe is 48&nbsp;g gelatin, 8&nbsp;g glycerol and 200&nbsp;mL water. The earlier Prototype 1 composite used 30&nbsp;g gelatin, 4&nbsp;g glycerol, 1&nbsp;g kaolin, 5&nbsp;g coconut coir, 2&nbsp;g cacao nibs and 150&nbsp;mL water.</p>
+          <p>The colors come from food materials: turmeric yellow, red cabbage purple, matcha green, flour light cream and coffee grounds brown. Cocoa husk and coffee grounds are part of the by-product exploration. Not every additive is used in every component.</p>
+          <h3>Responsive color</h3>
+          <p>Two of the pigments are natural pH indicators [3]. Red cabbage, colored by anthocyanins, turns from purple to pink or red in acid. Turmeric, colored by curcumin, turns from yellow to red-brown in alkali. In the game, the red cabbage demonstration illustrates the acidity changes of cocoa fermentation; it does not reproduce fermentation.</p>
+        </div>
+        <figure class="media">
+          <div class="jrow">
+            <figure class="media-frame" style="--ar: 0.997">
+              <img src="../../../assets/projects/cocoa-quest/material-extract-pigment-900.webp" srcset="../../../assets/projects/cocoa-quest/material-extract-pigment-500.webp 500w, ../../../assets/projects/cocoa-quest/material-extract-pigment-900.webp 900w, ../../../assets/projects/cocoa-quest/material-extract-pigment-1400.webp 1400w" sizes="(min-width: 1600px) 470px, (min-width: 768px) 30vw, 90vw" alt="Red cabbage leaves in purple-tinted water in a pan on a stove, with a measuring jug of foamy, pale orange liquid and a wooden stirrer standing in it." width="1490" height="1495" loading="lazy" decoding="async">
+            </figure>
+            <figure class="media-frame" style="--ar: 0.986">
+              <img src="../../../assets/projects/cocoa-quest/material-mix-formulations-900.webp" srcset="../../../assets/projects/cocoa-quest/material-mix-formulations-500.webp 500w, ../../../assets/projects/cocoa-quest/material-mix-formulations-900.webp 900w, ../../../assets/projects/cocoa-quest/material-mix-formulations-1400.webp 1400w" sizes="(min-width: 1600px) 470px, (min-width: 768px) 30vw, 90vw" alt="Three glasses of dark brown, green and purple liquid with wooden stirrers, warming in a pan of red cabbage water on a stove." width="1474" height="1495" loading="lazy" decoding="async">
+            </figure>
+            <figure class="media-frame" style="--ar: 1.278">
+              <img src="../../../assets/projects/cocoa-quest/material-cast-film-900.webp" srcset="../../../assets/projects/cocoa-quest/material-cast-film-500.webp 500w, ../../../assets/projects/cocoa-quest/material-cast-film-900.webp 900w, ../../../assets/projects/cocoa-quest/material-cast-film-1400.webp 1400w" sizes="(min-width: 1600px) 600px, (min-width: 768px) 38vw, 90vw" alt="A hand lifting a thin, translucent film from a white bowl coated with pink-purple bioplastic." width="1600" height="1252" loading="lazy" decoding="async">
+            </figure>
+          </div>
+          <figcaption class="figcap">Material experiments: extracting a pigment, mixing formulations, and casting a film. Team photographs.</figcaption>
+        </figure>
+        <aside class="notice">
+          <p class="notice-label">Note</p>
+          <p>These are material experiments. The durability of the coating has not been measured yet, and no claim is made that the coating itself responds to pH. None of these materials is described as edible or food-safe.</p>
+        </aside>
+      </section>
+
+      <section class="section--railed" id="prototyping">
+        <h2>Prototyping &amp; Design Iteration</h2>
+        <div class="prose prose--measure">
+          <p>The project has moved through two prototypes. The first was an educational chocolate-making kit in biomaterial packaging. The second is the strategy game: a modular game box, components cast in a gelatin bioplastic, and a digital companion that runs in the browser.</p>
+          <h3>Prototype 1 &mdash; Biomaterial Packaging</h3>
+          <p>Our first prototype, now complete, was an educational chocolate-making kit with biomaterial packaging. The packaging explored a gelatin-based bioplastic composite with ingredients such as glycerol, kaolin clay, coconut coir, and cacao nibs. A wax coating was explored for the inside.</p>
           <p>The kit was planned as a cocoa-shell-shaped case holding everything needed to make chocolate, with the packaging built from biomaterial panels over a folded board.</p>
         </div>
         <figure class="media media--track">
@@ -158,11 +315,9 @@
           <p class="notice-label">Note</p>
           <p>The composite and its wax coating were material experiments. No performance or sustainability results are claimed for them here.</p>
         </aside>
-      </section>
 
-      <section class="section--railed" id="iteration">
-        <h2>Design Iteration</h2>
         <div class="prose prose--measure">
+          <h3>From a kit to a game</h3>
           <p>After feedback and further discussion, our team decided that the next prototype should put more weight on learning through gameplay.</p>
           <p>The aim is not simply to tell players that chocolate production has ethical and environmental problems. We want them to face meaningful decisions, and through those decisions understand the cocoa supply chain, what production costs, the conditions people work under, and the environmental consequences.</p>
           <p>One of my earlier gameplay ideas explored the trade-off between hiring cheaper child labor and employing adult workers, to let players feel how economic incentives can push towards exploitative labor, and why a short-term cost advantage can carry serious social consequences.</p>
@@ -174,31 +329,10 @@
           </div>
           <figcaption class="figcap">A story about child labor in cocoa production, used as design material for the next prototype. Story comic illustrated by a team member.</figcaption>
         </figure>
-      </section>
 
-      <section class="section--railed" id="prototype-2">
-        <h2>Prototype 2 &mdash; Educational Tabletop Game</h2>
-        <div class="prose prose--lead">
-          <p>Four directors. One company. Players balance profit, farmer partnerships and waste reuse, and the company must succeed before any director can win.</p>
-        </div>
         <div class="prose prose--measure">
-          <h3>Four rounds, four products</h3>
-          <p>The company makes four chocolate products. In each of the four rounds the players decide together how every product is made:</p>
-          <ol>
-            <li><strong>Sourcing:</strong> wholesale sourcing or a farm partnership.</li>
-            <li><strong>Husk reuse:</strong> disposal, composting or husk-based packaging.</li>
-            <li><strong>Formulation:</strong> milk chocolate or dark chocolate.</li>
-            <li><strong>Market:</strong> grocery, boutique, gift market or a special order (corporate gift, premium exhibition, grocery promotion or sustainable exhibition).</li>
-          </ol>
-          <p>Every decision follows the same rhythm: a private initial vote, a public reveal, discussion, and a final vote. Each player holds a secret objective and exactly one Influence Token for the whole game, which makes their vote count twice in one final vote. Ties are settled by a tie-break authority that rotates between the players. Shared success requirements come first: if the company fails, nobody wins.</p>
-          <p>The game is played with the hands as well as with votes. Players open the pods, remove the beans and pack the bars, following the cocoa-to-chocolate production process with physical pieces.</p>
-        </div>
-      </section>
-
-      <section class="section--railed" id="components">
-        <h2>Modular Components</h2>
-        <div class="prose prose--measure">
-          <p>Everything packs into one modular box: a board lid, voting trays, a token organizer with seven kinds of vote tokens, chocolate bars, packaging, cocoa pods and the box base. The components were modelled as STL files; these are the actual production designs, used to 3D-print molds for the casting experiments.</p>
+          <h3>Prototype 2 &mdash; Modular components</h3>
+          <p>Everything in the second prototype packs into the modular box: a board lid, voting trays, a token organizer with seven kinds of vote tokens, chocolate bars, packaging, cocoa pods and the box base. The components were modelled as STL files; these are the actual production designs, used to 3D-print molds for the casting experiments. The game is played with the hands as well as with votes: players open the pods, remove the beans and pack the bars.</p>
         </div>
         <figure class="media">
           <div class="jrow">
@@ -211,77 +345,15 @@
           </div>
           <figcaption class="figcap">The modular game box, assembled (left) and exploded (right). Real-time renders from the game&rsquo;s own 3D models in the digital companion.</figcaption>
         </figure>
-      </section>
-
-      <section class="section--railed" id="materials">
-        <h2>Materials &mdash; Bioplastic &amp; Natural Color</h2>
-        <div class="prose prose--measure">
-          <p>The components are cast from a gelatin bioplastic: a bioplastic core with a naturally colored wax coating for moisture resistance and durability. The current recipe is 48&nbsp;g gelatin, 8&nbsp;g glycerol and 200&nbsp;mL water. The earlier Prototype 1 composite used 30&nbsp;g gelatin, 4&nbsp;g glycerol, 1&nbsp;g kaolin, 5&nbsp;g coconut coir, 2&nbsp;g cacao nibs and 150&nbsp;mL water.</p>
-          <p>The colors come from food materials: turmeric yellow, red cabbage purple, matcha green, flour light cream and coffee grounds brown. Cocoa husk and coffee grounds are part of the by-product exploration. Not every additive is used in every component.</p>
-          <h3>Responsive color</h3>
-          <p>Two of the pigments are natural pH indicators [3]. Red cabbage, colored by anthocyanins, turns from purple to pink or red in acid. Turmeric, colored by curcumin, turns from yellow to red-brown in alkali. In the game, the red cabbage demonstration illustrates the acidity changes of cocoa fermentation; it does not reproduce fermentation.</p>
-        </div>
-        <figure class="media">
-          <div class="jrow">
-            <figure class="media-frame" style="--ar: 0.997">
-              <img src="../../../assets/projects/cocoa-quest/material-extract-pigment-900.webp" srcset="../../../assets/projects/cocoa-quest/material-extract-pigment-500.webp 500w, ../../../assets/projects/cocoa-quest/material-extract-pigment-900.webp 900w, ../../../assets/projects/cocoa-quest/material-extract-pigment-1400.webp 1400w" sizes="(min-width: 1600px) 470px, (min-width: 768px) 30vw, 90vw" alt="Red cabbage leaves in purple-tinted water in a pan on a stove, with a measuring jug of foamy, pale orange liquid and a wooden stirrer standing in it." width="1490" height="1495" loading="lazy" decoding="async">
-            </figure>
-            <figure class="media-frame" style="--ar: 0.986">
-              <img src="../../../assets/projects/cocoa-quest/material-mix-formulations-900.webp" srcset="../../../assets/projects/cocoa-quest/material-mix-formulations-500.webp 500w, ../../../assets/projects/cocoa-quest/material-mix-formulations-900.webp 900w, ../../../assets/projects/cocoa-quest/material-mix-formulations-1400.webp 1400w" sizes="(min-width: 1600px) 470px, (min-width: 768px) 30vw, 90vw" alt="Three glasses of dark brown, green and purple liquid with wooden stirrers, warming in a pan of red cabbage water on a stove." width="1474" height="1495" loading="lazy" decoding="async">
-            </figure>
-            <figure class="media-frame" style="--ar: 1.278">
-              <img src="../../../assets/projects/cocoa-quest/material-cast-film-900.webp" srcset="../../../assets/projects/cocoa-quest/material-cast-film-500.webp 500w, ../../../assets/projects/cocoa-quest/material-cast-film-900.webp 900w, ../../../assets/projects/cocoa-quest/material-cast-film-1400.webp 1400w" sizes="(min-width: 1600px) 600px, (min-width: 768px) 38vw, 90vw" alt="A hand lifting a thin, translucent film from a white bowl coated with pink-purple bioplastic." width="1600" height="1252" loading="lazy" decoding="async">
-            </figure>
-          </div>
-          <figcaption class="figcap">Material experiments: extracting a pigment, mixing formulations, and casting a film. Team photographs.</figcaption>
-        </figure>
-        <aside class="notice">
-          <p class="notice-label">Note</p>
-          <p>These are material experiments. The durability of the coating has not been measured yet, and no claim is made that the coating itself responds to pH.</p>
-        </aside>
-      </section>
-
-      <section class="section--railed" id="digital-companion">
-        <h2>Digital Companion &mdash; Web App</h2>
-        <div class="prose prose--measure">
-          <p>The Cocoa Quest Companion is a digital game master for the physical game, not a stand-alone video game. One shared screen at the table guides the four players through the four rounds: short story interludes, secret objectives, a first vote, negotiation and a final vote, production, the market, and the final scoring. Players still vote with the tokens and trays and handle the pieces on the table; the screen keeps track and explains.</p>
-          <p>The web app runs in the browser with nothing to install, in English and Simplified Chinese. It includes an interactive 3D unboxing of the game box, recorded narration with subtitles, and a short demonstration of a natural pH indicator for the fermentation round. It works best on a laptop or desktop screen. Saved games stay in that browser on that device; nothing is uploaded.</p>
-        </div>
-        <p class="worklinks">
-          <a class="worklink is-primary" href="../cocoa-quest/play/" target="_blank" rel="noopener">Launch Web App <span aria-hidden="true">&#8599;</span></a>
-        </p>
-        <aside class="notice">
-          <p class="notice-label">Note</p>
-          <p>The colour change in the pH demonstration is an illustration, not a measurement.</p>
-        </aside>
         <figure class="media">
           <div class="media-frame">
             <img src="../../../assets/projects/cocoa-quest/companion-3d-1400.webp" srcset="../../../assets/projects/cocoa-quest/companion-3d-800.webp 800w, ../../../assets/projects/cocoa-quest/companion-3d-1400.webp 1400w, ../../../assets/projects/cocoa-quest/companion-3d-2000.webp 2000w" sizes="(min-width: 1600px) 1440px, 90vw" alt="The Companion&rsquo;s 3D view of the game box in exploded form: board lid, voting trays, token organizer with the vote tokens, cocoa pods and chocolate pieces, and the box base, stacked vertically on a cream background. A small label reading &lsquo;Cocoa Pod&rsquo; points to one pod." width="3840" height="2160" loading="lazy" decoding="async">
           </div>
-          <figcaption class="figcap">The interactive 3D unboxing, built from the game&rsquo;s own 3D-printing models. Pointing at a part names it.</figcaption>
+          <figcaption class="figcap">The interactive 3D unboxing in the companion, built from the game&rsquo;s own 3D-printing models. Pointing at a part names it.</figcaption>
         </figure>
-        <figure class="media">
-          <div class="jrow">
-            <figure class="media-frame" style="--ar: 1.778">
-              <img src="../../../assets/projects/cocoa-quest/companion-vote-1400.webp" srcset="../../../assets/projects/cocoa-quest/companion-vote-800.webp 800w, ../../../assets/projects/cocoa-quest/companion-vote-1400.webp 1400w, ../../../assets/projects/cocoa-quest/companion-vote-2000.webp 2000w" sizes="(min-width: 1600px) 700px, (min-width: 768px) 45vw, 90vw" alt="The first-vote screen of Round 1, Cocoa Sourcing: a grid of four players by four products, each cell showing the wholesale and farm partnership tokens with the chosen one highlighted, vote counts below, and the budget, community and husk reuse counters at the top." width="3840" height="2160" loading="lazy" decoding="async">
-            </figure>
-            <figure class="media-frame" style="--ar: 1.778">
-              <img src="../../../assets/projects/cocoa-quest/companion-indicator-1400.webp" srcset="../../../assets/projects/cocoa-quest/companion-indicator-800.webp 800w, ../../../assets/projects/cocoa-quest/companion-indicator-1400.webp 1400w, ../../../assets/projects/cocoa-quest/companion-indicator-2000.webp 2000w" sizes="(min-width: 1600px) 700px, (min-width: 768px) 45vw, 90vw" alt="The Chemistry of Fermentation screen: an illustrated cocoa pod beside a dropper over a pink indicator spot, a scale from less acidic to more acidic, a short explanation, and three steps for the table." width="3840" height="2160" loading="lazy" decoding="async">
-            </figure>
-          </div>
-          <figcaption class="figcap">Entering the revealed votes for each product (left), and the optional natural pH indicator demonstration in the fermentation round (right).</figcaption>
-        </figure>
-        <figure class="media">
-          <div class="media-frame">
-            <img src="../../../assets/projects/cocoa-quest/companion-results-1400.webp" srcset="../../../assets/projects/cocoa-quest/companion-results-800.webp 800w, ../../../assets/projects/cocoa-quest/companion-results-1400.webp 1400w, ../../../assets/projects/cocoa-quest/companion-results-2000.webp 2000w" sizes="(min-width: 1600px) 1440px, 90vw" alt="The Company Success screen: four cards showing a final budget of 22 G, community support of 2, husk reuse of 4 and 4 chocolates sold, each marked as passing its target, with a button to reveal secret objectives." width="3840" height="2160" loading="lazy" decoding="async">
-          </div>
-          <figcaption class="figcap">End of a demonstration game: the company meets every shared goal before any secret objective is scored.</figcaption>
-        </figure>
-      </section>
 
-      <section class="section--railed" id="poster">
-        <h2>Academic Poster</h2>
         <div class="prose prose--measure">
+          <h3>Academic poster</h3>
           <p>The A1 poster for ARTG 5000 summarises the project in six parts: the modular game box, how the game works, the digital companion, why cocoa, and the two material studies.</p>
         </div>
         <figure class="media media--portrait">
@@ -292,6 +364,41 @@
         </figure>
       </section>
 
+      <section class="section--railed" id="status">
+        <h2>Current Status &amp; Next Steps</h2>
+        <div class="prose prose--measure">
+          <p>Cocoa Quest is at its second prototype. The web companion is playable; the bioplastic components are still material experiments; the physical extension and the open-source release are planned. The game has not yet been playtested with real players or in a classroom.</p>
+          <h3>Next steps</h3>
+          <ul>
+            <li>Make the whole core game playable in the browser, and keep that fully digital mode as the extension grows.</li>
+            <li>Add argument and evidence cards and evidence-challenge mechanics.</li>
+            <li>Develop the physical cocoa pod and bean components, the acidity simulation and the molding activity, and build their instructions into the browser game.</li>
+            <li>Verify the scientific content and the safety of the materials.</li>
+            <li>Choose open-source licenses, then publish component models, verified recipes and fabrication instructions on the game&rsquo;s website.</li>
+            <li>Playtest both the gameplay and the learning goals.</li>
+          </ul>
+        </div>
+        <aside class="notice" id="biodesign-challenge">
+          <p class="notice-label">Biodesign Challenge</p>
+          <p>Planned for submission to Biodesign Challenge 2027.</p>
+        </aside>
+      </section>
+
+      <section class="section--railed" id="my-contribution">
+        <h2>My Contribution</h2>
+        <dl class="contrib-list">
+          <div><dt>Project Leadership</dt><dd>Led and coordinated the project as group leader.</dd></div>
+          <div><dt>Game Design</dt><dd>Designed the tabletop game mechanics: the voting system, the players&rsquo; objectives and the strategic interactions between them.</dd></div>
+          <div><dt>Experience Design</dt><dd>Designed the overall player experience, across the digital gameplay and the optional physical activities.</dd></div>
+          <div><dt>Structural Design</dt><dd>Designed the game box structure, the arrangement of its components and the physical product concept.</dd></div>
+          <div><dt>Biomaterials R&amp;D</dt><dd>Developed and tested the biomaterial formulations through repeated hands-on experiments.</dd></div>
+          <div><dt>Concept Illustration</dt><dd>Drew the product design drawings and the exploded structural illustration of the game box.</dd></div>
+        </dl>
+        <div class="prose prose--measure">
+          <p>Cocoa Quest is a team project. Where a piece of work on this page was made by a teammate, such as the story comic and the material photographs, it is credited as such.</p>
+        </div>
+      </section>
+
       <section class="section--railed" id="team">
         <h2>Team &amp; Attribution</h2>
         <div class="prose prose--measure">
@@ -300,14 +407,12 @@
           <p><strong>Project mentors:</strong> Jacopo Conti, Annabelle Nolan and Marco Galli. Track: Food Interfaces with Biomaterials.</p>
           <p>Developed as part of Critical Making for Adaptive Futures, College of Art, Media and Design, Northeastern University, Course Instructor: Katia Zolotovsky.</p>
         </div>
-      </section>
-
-      <section class="section--railed" id="biodesign-challenge">
-        <h2>Biodesign Challenge</h2>
-        <aside class="notice">
-          <p class="notice-label">Status</p>
-          <p>Planned for submission to Biodesign Challenge 2027.</p>
-        </aside>
+        <figure class="media media--portrait">
+          <div class="media-frame">
+            <img src="../../../assets/projects/cocoa-quest/cover-960.webp" srcset="../../../assets/projects/cocoa-quest/cover-640.webp 640w, ../../../assets/projects/cocoa-quest/cover-960.webp 960w, ../../../assets/projects/cocoa-quest/cover-1280.webp 1280w, ../../../assets/projects/cocoa-quest/cover-1823.webp 1823w" sizes="(min-width: 960px) 860px, 90vw" alt="Cocoa Quest title card: the title in golden-brown rounded letters, the tagline 'From Chocolate Waste to a Playful Biomaterial Experience', and the team names Binghe Yi, Caiyi Shen and Rinka Zhong, on a white and pale-blue background with hand-drawn shells, starfish and bubbles." width="1823" height="1361" loading="lazy" decoding="async" style="--portrait-h: 640px">
+          </div>
+          <figcaption class="figcap">The project&rsquo;s title card, with the team.</figcaption>
+        </figure>
       </section>
 
       <section class="section--railed" id="references">
