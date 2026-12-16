@@ -17,6 +17,83 @@
     addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { set(false); btn.focus(); } });
   }
 
+  /* Scroll cue. Chapter pages, and detail pages whose <main> asks for one with
+   * data-scroll-cue, show a quiet "keep scrolling" hint while the visitor is at
+   * the top of a long page. It is shown once per page view, never restarts, and
+   * goes away on the first deliberate move down (wheel, keys, touch, scroll, or
+   * focus moving into an embedded game). Purely decorative: aria-hidden, no
+   * pointer events, nothing is scrolled for the visitor. */
+  const mainEl = document.getElementById('main');
+  const wantsCue = !document.body.classList.contains('is-cover') && (document.body.classList.contains('is-chapter') || !!(mainEl && mainEl.hasAttribute('data-scroll-cue')));
+  if (wantsCue && scrollY < 40 && document.documentElement.scrollHeight > innerHeight * 1.5) {
+    const cue = document.createElement('div');
+    cue.className = 'scroll-cue'; cue.setAttribute('aria-hidden', 'true');
+    cue.innerHTML = '<span class="scroll-cue-t">Scroll to explore the next section</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 5l4.5 4.5L11.5 5"/></svg>';
+    document.body.append(cue);
+    let gone = false, ty = null;
+    const opts = { passive: true };
+    const off = () => { removeEventListener('wheel', onWheel, opts); removeEventListener('keydown', onKey); removeEventListener('scroll', onScroll, opts); removeEventListener('touchstart', onTS, opts); removeEventListener('touchmove', onTM, opts); removeEventListener('blur', onBlur); };
+    const dismiss = () => { if (gone) return; gone = true; off(); cue.classList.add('is-gone'); cue.classList.remove('is-on'); setTimeout(() => cue.remove(), reduce ? 0 : 600); };
+    function onWheel(e) { if (e.deltaY > 0) dismiss(); }
+    function onKey(e) { if (['ArrowDown', 'PageDown', ' ', 'Spacebar', 'End'].includes(e.key) && !e.altKey && !e.ctrlKey && !e.metaKey) dismiss(); }
+    function onScroll() { if (scrollY > 60) dismiss(); }
+    function onTS(e) { ty = e.touches[0].clientY; }
+    function onTM(e) { if (ty != null && ty - e.touches[0].clientY > 24) dismiss(); }
+    function onBlur() { setTimeout(() => { if (document.activeElement && document.activeElement.tagName === 'IFRAME') dismiss(); }, 0); }
+    addEventListener('wheel', onWheel, opts); addEventListener('keydown', onKey); addEventListener('scroll', onScroll, opts);
+    addEventListener('touchstart', onTS, opts); addEventListener('touchmove', onTM, opts); addEventListener('blur', onBlur);
+    requestAnimationFrame(() => requestAnimationFrame(() => { if (!gone) cue.classList.add('is-on'); }));
+  }
+
+  /* Embedded game ([data-game-embed]). Without JavaScript, or where the frame
+   * is narrower than the game's layout needs, the page keeps the screenshot and
+   * the "open in a new tab" link. Otherwise the game loads in place when it
+   * comes near the viewport. If it does not load, the screenshot comes back
+   * with a short message. The frame carries data-no-chapter, and chapter
+   * navigation already ignores iframes, so play never triggers a transition. */
+  document.querySelectorAll('[data-game-embed]').forEach(box => {
+    const stage = box.querySelector('.game-stage'), msg = box.querySelector('.game-msg'), fsBtn = box.querySelector('[data-game-fullscreen]');
+    const src = box.getAttribute('data-game-embed'), MIN = 860;
+    let frame = null, timer = 0, io = null;
+    const fail = text => { clearTimeout(timer); if (frame) frame.remove(); frame = null; box.classList.remove('is-embedded'); box.classList.add('is-failed'); if (msg) { msg.textContent = text; msg.hidden = false; } };
+    const mount = () => {
+      if (frame || box.classList.contains('is-failed')) return;
+      frame = document.createElement('iframe');
+      frame.title = box.getAttribute('data-game-title') || 'Embedded game';
+      frame.setAttribute('allow', 'fullscreen; autoplay');
+      frame.setAttribute('allowfullscreen', '');
+      frame.setAttribute('data-no-chapter', '');
+      frame.addEventListener('load', () => {
+        clearTimeout(timer);
+        let ok = true;
+        try { ok = !!frame.contentDocument && !!frame.contentDocument.getElementById('root'); } catch (_) { ok = true; }
+        if (!ok) fail('The game could not be loaded here. Open it in a new tab instead.');
+      });
+      timer = setTimeout(() => fail('The game is taking too long to load here. Open it in a new tab instead.'), 30000);
+      frame.src = src;
+      stage.append(frame);
+      box.classList.add('is-embedded');
+    };
+    const roomy = () => stage.clientWidth >= MIN;
+    const watch = () => {
+      if (frame || io || !roomy()) return;
+      if (!('IntersectionObserver' in window)) { mount(); return; }
+      io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); mount(); } }, { rootMargin: '600px 0px' });
+      io.observe(stage);
+    };
+    watch();
+    addEventListener('resize', () => { if (!frame && !io) watch(); }, { passive: true });
+    if (fsBtn) {
+      const canFs = document.fullscreenEnabled || document.webkitFullscreenEnabled;
+      if (!canFs) fsBtn.remove();
+      else fsBtn.addEventListener('click', () => {
+        if (!frame) return;
+        const req = frame.requestFullscreen || frame.webkitRequestFullscreen;
+        if (req) Promise.resolve(req.call(frame)).then(() => frame.focus()).catch(() => {});
+      });
+    }
+  });
+
   const link = document.querySelector('[data-next-chapter]');
   if (!link) return;
   const isCover = document.body.classList.contains('is-cover');
