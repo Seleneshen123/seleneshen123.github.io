@@ -292,8 +292,8 @@ main#main { padding-top: var(--bar); }
 /* Research questions */
 .tx-rq { list-style: none; margin: .4rem 0 0; padding: 0; display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); }
 .tx-rq li { padding: clamp(1.1rem, 2vw, 1.5rem); background: var(--paper); }
-.page--threshold .tx-rq-id { margin: 0 0 .7rem; font: 500 .7rem/1.3 var(--font-mono); letter-spacing: .14em; color: var(--accent); }
-.page--threshold .tx-rq-id span { margin-left: .6rem; color: var(--ink-faint); letter-spacing: .1em; text-transform: uppercase; font-size: .9em; }
+.page--threshold .tx-rq-id { display: flex; flex-wrap: wrap; gap: .25rem .7rem; margin: 0 0 .7rem; font: 500 .84rem/1.45 var(--font-mono); letter-spacing: .08em; color: var(--accent); }
+.page--threshold .tx-rq-id span { color: var(--ink-muted); letter-spacing: .06em; text-transform: uppercase; font-size: .8rem; }
 .page--threshold .tx-rq-text { margin: 0; font: 400 clamp(1.02rem, 1.3vw, 1.16rem)/1.48 var(--font-display); letter-spacing: .01em; color: var(--ink); }
 @media (min-width: 1024px) { .section--railed > .tx-rq { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
@@ -576,3 +576,9 @@ main#main { padding-top: var(--bar); }
 @media (min-width: 900px) {
   .c2 .about#about { padding-bottom: clamp(3rem, 6svh, 6rem); }
 }
+
+/* Two portrait images with the full box visible at every breakpoint. */
+#card-cocoa-quest .fe-media { grid-template-columns: 49fr 50fr; aspect-ratio: 1.52; }
+#card-cocoa-quest .fe-main { background: #f3eee6; }
+.c2 .page--threshold .tx-main-question { margin-bottom: 1.25rem; border-left: 2px solid var(--accent); padding-left: clamp(1rem,2vw,2rem); }
+.c2 .page--threshold .tx-main-question .tx-rq-text { font-size: clamp(1.32rem,2vw,1.8rem); line-height: 1.35; }
