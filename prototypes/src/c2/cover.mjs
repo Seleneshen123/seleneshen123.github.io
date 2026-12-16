@@ -25,7 +25,7 @@ ${header}
     <p class="cover-role"><span>Game Designer</span><i>·</i><span>Player Experience Researcher</span><i>·</i><span>Artist</span></p>
   </div>
   <a class="cover-credit" href="projects/generate-deeplight-games.html#tarot-card">Tarot card<br>original artwork · Deeplight Games</a>
-  <a class="c2-next" href="#about"><span class="nl">Scroll to continue</span><span class="nt">About me ↓</span></a>
+  <a class="c2-next" href="#about"><span class="down-icon" aria-hidden="true">↓</span><span><span class="nt">About me</span><span class="gesture"><span>Scroll or click</span><span>Swipe up or tap</span></span></span></a>
   </div>
   <section class="about" id="about" aria-labelledby="about-title">
     <div><p class="eyebrow">About me</p><h2 id="about-title">Hi, I’m Caiyi.</h2></div>
