@@ -26,7 +26,7 @@ const copy = (a, b) => { fs.mkdirSync(path.dirname(b), { recursive: true }); fs.
 
 export const CHAPTERS = [
   ['index.html', 'Home', '01'], ['research.html', 'Research', '02'], ['game-design.html', 'Game Design', '03'],
-  ['art.html', '2D & 3D Art', '04'], ['community.html', 'Community & Content', '05'], ['cv.html', 'CV', '06'],
+  ['art.html', '2D & 3D Art', '04'], ['community.html', 'Community & Content', '05'], ['cv.html', 'CV', '06'], ['contact.html', 'Contact', '07'],
 ];
 const chapterOfHref = href => CHAPTERS.findIndex(([h]) => h === href);
 
@@ -102,11 +102,16 @@ ${extra}
 }
 
 /* ---------- build each page from main ---------- */
+const contactLinks = `<nav class="reach" aria-label="Contact links">
+      <a href="mailto:seleneshen123@outlook.com">Email</a><span aria-hidden="true">·</span>
+      <a href="https://ca1y1.itch.io/" target="_blank" rel="noopener noreferrer">itch.io</a><span aria-hidden="true">·</span>
+      <a href="https://github.com/Seleneshen123" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>`;
 let built = 0;
 const manifest = [];
 for (const pageRel of pages) {
   if (pageRel === 'index.html') continue;              // the cover is authored separately
-  if (pageRel === 'contact.html') continue;            // Contact is folded into the end of the CV (requested)
+
   const orig = fs.readFileSync(path.join(ROOT, pageRel), 'utf8');
   // Redirect stubs (old URLs kept alive by main with a meta refresh) are
   // published exactly as main has them in production: wrapping them in the
@@ -142,15 +147,11 @@ for (const pageRel of pages) {
     </section>
     <div class="cv-body">`);
   }
-  // 3. CV is the final chapter: main's "Next: Contact" link is replaced by the
-  //    public contact details from main's contact page (same markup, so main's
-  //    copy-to-clipboard script keeps working), in a compact footer row.
-  if (pageRel === 'cv.html') {
-    const orig = fs.readFileSync(path.join(ROOT, 'contact.html'), 'utf8');
-    const list = (orig.match(/<ul class="contact-list[^"]*"[^>]*>[\s\S]*?<\/ul>/) || [''])[0].replace(/ rise"/, '"').replace(/ style="--rise-delay:[^"]*"/, '');
-    body = body.replace(/<nav aria-label="Next section">\s*<a class="onward-link" href="contact\.html">[\s\S]*?<\/a>\s*<\/nav>/,
-      `<section class="c2-contact" id="contact" aria-labelledby="c2-contact-label"><h2 class="c2-contact-label" id="c2-contact-label">Contact</h2>${list.replace('class="contact-list"', 'class="contact-list c2-contact-list"')}</section>`);
-  }
+  // Keep legacy CV contact bookmarks working, with the full contact page one click away.
+  if (pageRel === 'cv.html') body = body.replace('<footer class="page-foot">', '<footer id="contact" class="page-foot">');
+  body = body.replace('<p class="colophon">', contactLinks + '\n    <p class="colophon">');
+  if (!isChapter) body = body.replace('<nav class="reach"', '<a class="to-top" href="#main">Back to top ↑</a>\n    <nav class="reach"');
+
   // Mark the chapter's onward link so chapter.js can use it for the boundary transition.
   if (isChapter) body = body.replace(/<a class="onward-link" href="([^"]+)"/, (m, h) => `<a class="onward-link" data-next-chapter href="${h}"`);
   const chapterName = currentIdx >= 0 ? CHAPTERS[currentIdx][1] : '';
@@ -171,7 +172,7 @@ ${body.trim()}
 /* ---------- cover (home) ---------- */
 const { cover } = await import('./src/c2/cover.mjs');
 const mainIndex = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');   // main's own title and description
-write(path.join(OUT, 'index.html'), cover({ assets: PROD ? 'assets/' : '../../assets/', header: header('index.html', 0), head: x => headFor(mainIndex, 'index.html', x) }));
+write(path.join(OUT, 'index.html'), cover({ contactLinks, assets: PROD ? 'assets/' : '../../assets/', header: header('index.html', 0), head: x => headFor(mainIndex, 'index.html', x) }));
 built++;
 
 /* ---------- static runtime ---------- */
@@ -191,23 +192,7 @@ for (const f of ['chapter.js', 'scene.js', 'tarot-engine-c2.js']) {
 if (PROD) {
   // Only the textures the site uses (the PNG base and panel mask are lab material).
   for (const t of ['tarot-base-neutral.webp', 'tarot-surface.png', 'tarot-foil.png']) copy(path.join(ROOT, 'preview/c2/textures', t), path.join(OUT, 'textures', t));
-  // Keep the old Contact URL working without a Contact page.
-  write(path.join(OUT, 'contact.html'), `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0; url=cv.html#contact">
-<link rel="canonical" href="https://seleneshen123.github.io/cv.html#contact">
-<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
-<title>Contact — Caiyi Shen</title>
-</head>
-<body>
-<p>Contact details are at the end of the <a href="cv.html#contact">CV</a>.</p>
-</body>
-</html>
-`);
+
 }
 // three.js (MIT) — shared with the other prototypes
 const threeFiles = ['build/three.module.js', 'build/three.core.js', 'examples/jsm/postprocessing/EffectComposer.js', 'examples/jsm/postprocessing/RenderPass.js', 'examples/jsm/postprocessing/UnrealBloomPass.js', 'examples/jsm/postprocessing/ShaderPass.js', 'examples/jsm/postprocessing/OutputPass.js', 'examples/jsm/postprocessing/MaskPass.js', 'examples/jsm/postprocessing/Pass.js', 'examples/jsm/shaders/CopyShader.js', 'examples/jsm/shaders/LuminosityHighPassShader.js', 'examples/jsm/shaders/OutputShader.js', 'examples/jsm/environments/RoomEnvironment.js'];
