@@ -80,13 +80,25 @@
         const doc = frame.contentDocument;
         if (!doc) return;
         const win = doc.defaultView;
-        const contain = () => {
-          doc.documentElement.style.overscrollBehaviorY = doc.hasFocus() ? 'contain' : '';
+        // The companion auto-focuses New Game when it boots. Focus alone
+        // must not capture the wheel while the visitor is reading the article.
+        let playing = false;
+        const setPlaying = value => {
+          playing = value;
+          doc.documentElement.style.overscrollBehaviorY = value ? 'contain' : '';
         };
-        win.addEventListener('focus', contain);
-        win.addEventListener('blur', contain);
-        contain();
+        const engage = () => setPlaying(true);
+        if (document.activeElement === frame) frame.blur();
+        win.addEventListener('pointerdown', engage, true);
+        win.addEventListener('blur', () => setPlaying(false));
+        let keyboardEntry = false;
+        doc.addEventListener('focusin', () => { if (keyboardEntry) engage(); });
+        document.addEventListener('keydown', event => { keyboardEntry = event.key === 'Tab'; }, true);
+        document.addEventListener('pointerdown', () => { keyboardEntry = false; }, true);
+        document.addEventListener('fullscreenchange', () => setPlaying(document.fullscreenElement === frame));
         win.addEventListener('keydown', event => {
+          if (['Tab', 'Enter', ' '].includes(event.key)) engage();
+          if (!playing && event.key !== 'Escape') return;
           if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey ||
               event.target.closest?.('input, textarea, select, [contenteditable], [role="slider"]')) return;
           if (event.key === 'Escape' && !document.fullscreenElement && !doc.querySelector('dialog[open], [role="dialog"]')) {
