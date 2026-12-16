@@ -145,7 +145,10 @@ for (const pageRel of pages) {
         <div class="c2-pdf-fallback"><p>The PDF preview is not available in this browser.</p><p><a href="${pdf}" target="_blank" rel="noopener">Open the PDF</a> or <a href="${pdf}" download>download it</a>.</p></div>
       </object>
     </section>
-    <div class="cv-body">`);
+    <details class="cv-text">
+      <summary>Text version of my CV</summary>
+      <div class="cv-body">`);
+    body = body.replace(/<\/div>\s*<\/main>/, '</div>\n    </details>\n  </main>');
   }
   // Keep legacy CV contact bookmarks working, with the full contact page one click away.
   if (pageRel === 'cv.html') body = body.replace('<footer class="page-foot">', '<footer id="contact" class="page-foot">');

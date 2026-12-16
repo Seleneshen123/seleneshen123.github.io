@@ -38,26 +38,10 @@
       <p class="eyebrow">Research</p>
       <h1>Neural Entrainment</h1>
       <p class="work-line">How do you make a language experiment engaging for a child when even a blinking character can add a rhythm to the task? I adapted a PsychoPy experiment for children and designed two visual themes for the same task, Piggy Bank and Jellyfish.</p>
-      <ul class="chips">
-        <li><span class="chip">EEG</span></li>
-        <li><span class="chip">Statistical Learning</span></li>
-        <li><span class="chip">Neural Entrainment</span></li>
-        <li><span class="chip">PsychoPy</span></li>
-        <li><span class="chip">Experimental Design</span></li>
-        <li><span class="chip">Visual Stimuli</span></li>
-      </ul>
-      <div class="clabels">
-        <p class="clabels-k" id="clabels-title">My contributions</p>
-        <ul class="clabels-list" aria-labelledby="clabels-title">
-          <li>Research Design</li>
-          <li>Technical Implementation</li>
-          <li>Data Collection</li>
-        </ul>
-      </div>
       <dl class="factbar">
         <div><dt>Lab</dt><dd>Language Acquisition and Brain Laboratory (QLAB), Northeastern University</dd></div>
-        <div><dt>Institution</dt><dd>Northeastern University</dd></div>
-        <div><dt>Period</dt><dd>2026&ndash;Present</dd></div>
+        <div><dt>My role</dt><dd>Study design, PsychoPy programming and data collection</dd></div>
+        <div><dt>Period</dt><dd>2026–Present</dd></div>
         <div><dt>Status</dt><dd>v11 · Pilot preparation</dd></div>
       </dl>
     </header>
@@ -74,7 +58,7 @@
       <section id="themes" aria-labelledby="themes-title">
         <h2 id="themes-title">Two visual themes for one listening task</h2>
         <div class="prose prose--wide">
-          <p>What can change when the timing has to stay the same? I used color, character and setting to give each version its own feel. In both, the child watches the center of the screen while the experiment controls when movement and speech coincide.</p>
+          <p>In both versions, the child looks at the center of the screen. The experiment controls when movement and speech coincide.</p>
         </div>
         <div class="lab-pair theme-pair">
           <figure class="lab-figure" id="piggy">
@@ -102,15 +86,14 @@
             <figcaption><strong>Jellyfish · Rest</strong>The prompt asks the child to sit still and look at the center of the screen. It also tells them to expect silence.</figcaption>
           </figure>
         </div>
-        <div class="split">
+        <div class="split split--overview">
           <div class="prose">
             <h3>Equipment and breaks in v11</h3>
             <p>I added an Equipment Check screen so the researcher can check the display refresh rate, confirm the headphones are connected and test the audio before starting.</p>
             <p>When a child needs a break, the timer counts up. It keeps going past one minute so the researcher can wait until the child is ready.</p>
           </div>
-          <figure class="lab-figure">
+          <figure class="lab-figure aside">
             <img src="../../../assets/research/neural-entrainment/v11-equipment-1440.webp" srcset="../../../assets/research/neural-entrainment/v11-equipment-720.webp 720w, ../../../assets/research/neural-entrainment/v11-equipment-1440.webp 1440w" sizes="(max-width: 760px) 90vw, 640px" width="1440" height="810" alt="Equipment check showing connected headphones, Test audio, and a stable 60 Hz display." loading="lazy" decoding="async">
-            <figcaption>Equipment Check before a session.</figcaption>
           </figure>
         </div>
       </section>
@@ -151,7 +134,7 @@
       </section>
 
       <section class="section--railed" id="implementation">
-        <h2>Implementation and synchronization</h2>
+        <h2>Timing and EEG markers</h2>
         <div class="prose prose--wide">
           <p>I develop and validate the PsychoPy stimulus presentation, synchronizing artificial-language speech with child-friendly visual cycles and integrating EEG event markers through Lab Streaming Layer (LSL). The workflow includes controlled pauses, scheduled breaks, and timing validation.</p>
           <p>For example, the jellyfish loops every 5.4 seconds at 60 frames per second. That gives me 324 frames for six cycles at about 1.11 Hz. I check the loop boundary for a visible jump that could give the child another timing cue.</p>
@@ -162,12 +145,12 @@
       <section class="section--railed" id="status">
         <h2>Current status</h2>
         <div class="prose prose--lead">
-          <p>Ongoing experiment development, timing validation, and EEG session support. My responsibilities include equipment setup, electrode impedance checks, task administration, real-time signal monitoring using mBrainTrain Streamer, recording and storage, and preliminary MATLAB inspection. This describes research methods and operational work, not study outcomes.</p>
+          <p>Ongoing experiment development, timing validation, and EEG session support. My responsibilities include equipment setup, electrode impedance checks, task administration, real-time signal monitoring using mBrainTrain Streamer, recording and storage, and preliminary MATLAB inspection.</p>
           <p>Research basis: Batterink, Mulgrew &amp; Gibbings, <em>Journal of Cognitive Neuroscience</em>; QLAB research on language learning across development, statistical learning, and neurodevelopmental populations.</p>
         </div>
         <aside class="notice">
           <p class="notice-label">Note</p>
-          <p>No participant-level records or research findings are published here. The project remains ongoing.</p>
+          <p>No participant-level records or research findings are published here.</p>
         </aside>
       </section>
 
