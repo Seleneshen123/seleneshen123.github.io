@@ -357,17 +357,7 @@ main#main { padding-top: var(--bar); }
 .page--threshold .work-body .prose + .prose { margin-top: 1rem; }
 @media (min-width: 1024px) { .page--threshold .section--railed > .prose + .prose { margin-top: 0; } }
 
-/* ---- Contribution labels ------------------------------------------------
-   One treatment on every project page. Square, quiet and not clickable, so
-   they never read as the round filter chips above them. */
-.clabels { grid-column: 1 / -1; margin: 0 0 1.6rem; }
-.work-head .chips + .clabels { margin-top: -0.4rem; }
-.clabels-k { margin: 0 0 .55rem; font: 500 .6rem/1 var(--font-mono); letter-spacing: .2em; text-transform: uppercase; color: var(--ink-faint); }
-.clabels-list { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; padding: 0; list-style: none; }
-.clabels-list li { display: inline-flex; align-items: center; gap: .5rem; padding: .34rem .66rem .32rem .58rem; border: 1px solid var(--line); background: rgba(205,182,127,.05); color: var(--ink-soft); font: 500 .63rem/1.5 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
-.clabels-list li::before { content: ""; width: 5px; height: 5px; background: var(--accent); flex: none; }
-.work-head--split .work-head-main .clabels { margin: 1.1rem 0 0; }
-/* The same labels, with what each one meant, in a page's contribution section. */
+/* Detailed credits within each case study. */
 .contrib-list { margin: 0; padding: 0; display: grid; gap: 1.15rem; }
 .contrib-list > div { display: grid; gap: .45rem; padding-top: 1.05rem; border-top: 1px solid var(--line); }
 .contrib-list dt { display: inline-flex; align-items: center; gap: .55rem; font: 500 .66rem/1.4 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink); }
@@ -421,10 +411,10 @@ main#main { padding-top: var(--bar); }
 .c2 { --ink-faint: #a3a9ad; }
 .c2-nav .cl, .c2 .cta, .c2 .tagbrowse-toggle, .c2-menu, .c2 .back-link,
 .c2 .worklink, .c2 .meta, .c2 .question-label, .c2 .onward-label { font-size: .8125rem; }
-.c2-nav .cn, .c2 .chip, .c2 .clabels-k, .c2 .clabels-list li,
+.c2-nav .cn, .c2 .chip,
 .c2 .factbar dt, .c2 .colophon, .c2 .eyebrow, .c2 .group-label, .c2 .contact-kind,
 .c2 .tx-pill, .c2 .rentry-credit { font-size: .75rem; line-height: 1.5; }
-.c2 .clabels-list li, .c2 .chip { white-space: normal; max-width: 100%; }
+.c2 .chip { white-space: normal; max-width: 100%; }
 .c2 .cover-role { font-size: clamp(.8125rem, 1.05vw, 1rem); letter-spacing: .16em; color: var(--ink-soft); }
 .c2 .cover-credit { font-size: .72rem; }
 .c2-index { overflow: auto; align-content: safe center; }
@@ -582,3 +572,59 @@ main#main { padding-top: var(--bar); }
 #card-cocoa-quest .fe-main { background: #f3eee6; }
 .c2 .page--threshold .tx-main-question { margin-bottom: 1.25rem; border-left: 2px solid var(--accent); padding-left: clamp(1rem,2vw,2rem); }
 .c2 .page--threshold .tx-main-question .tx-rq-text { font-size: clamp(1.32rem,2vw,1.8rem); line-height: 1.35; }
+
+/* Keep the project introduction, role and related filters in one compact block. */
+.c2 .work-head { padding-block: clamp(1.6rem, 3.6vh, 2.4rem); }
+.c2 .work-head:not(.work-head--split) h1 { grid-column: 1/-1; max-width: 32ch; text-wrap: balance; }
+.c2 .work-head .work-line { max-width: 68ch; margin-bottom: 1.1rem; color: var(--ink-soft); text-wrap: pretty; }
+.c2 .work-head .chips { column-gap: .5rem; row-gap: .45rem; }
+.c2 .work-head--split .factbar { margin-top: 1.2rem; }
+.c2 .factbar { gap: 1rem var(--col-gap); padding-top: 1.15rem; }
+.c2 .factbar > div { min-width: 0; overflow-wrap: anywhere; }
+.c2 .factbar dt { color: var(--ink-muted); }
+.c2 .factbar dd { font-size: .96rem; }
+.c2 .jump { gap: 0 clamp(.8rem, 1.8vw, 1.55rem); }
+.c2 .jump a { font-size: .94rem; }
+.c2 .rentry h3 .sub, .c2 .centry h3 .sub {
+  display: block; margin-top: .45rem; font: 450 1rem/1.45 var(--font-sans);
+  color: var(--ink-soft); letter-spacing: 0;
+}
+.c2 .rentry-text h3, .c2 .centry-id h3 { text-wrap: balance; }
+.c2 .band { padding-top: clamp(1.8rem, 4.5vh, 3.1rem); }
+.c2 .group-label + :not(.group-note) { margin-top: clamp(1.35rem, 3vh, 2.35rem); }
+.c2 .page-head { padding-block: clamp(2.2rem, 6.5vh, 4.5rem) clamp(1.45rem, 4vh, 3rem); }
+.c2 .page-head .scroll-cue { margin-top: 1rem; }
+.c2 .centry-facts dt, .c2 .tx-study dt, .c2 .cv-when { font-size: .8rem; }
+.c2 .cv-text { width: var(--shell); margin: 0 auto 3rem; }
+.cv-text summary { color: var(--accent); padding: 1.15rem .15rem; border-top: 1px solid var(--line-strong); cursor: pointer; font-size: 1.1rem; }
+.cv-text summary::marker { color: var(--accent); }
+.c2 .cv-text .cv-body { width: 100%; padding-bottom: 0; }
+.c2 .cv-text h2[id] { scroll-margin-top: calc(var(--bar) + 1.25rem); font-size: clamp(1.12rem,2vw,1.75rem); letter-spacing: .06em; }
+.c2 .c2-pdf { margin-bottom: 1.2rem; }
+.c2 .c2-pdf-bar h2, .c2 .c2-pdf-bar span { font-size: .8rem !important; }
+@media (min-width: 1024px) {
+  .c2 .section--railed > h2 { font-size: clamp(1.45rem, 2.55vw, 2.5rem); text-wrap: balance; }
+  .c2 .work-head:not(.work-head--split) .work-line { grid-column: 1 / span 9; }
+}
+@media (max-width: 1023px) {
+  .c2 .work-head .factbar { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .c2 .work-head--split .work-head-media { max-width: 42rem; }
+}
+@media (max-width: 760px) {
+  .c2 .work-head .factbar { column-gap: 1rem; }
+  .c2 .factbar dd { font-size: .91rem; line-height: 1.45; }
+  .c2 .factbar dt { letter-spacing: .07em; }
+  .c2 .jump { column-gap: 1rem; }
+  .c2 .jump a { font-size: .875rem; }
+  .c2 .page-head .scroll-cue { margin-top: .75rem; }
+  .c2 .work-head h1, .c2 .page-head h1 { text-wrap: balance; }
+  .c2 .work-head .chips { margin-bottom: 1.1rem; }
+  .c2 .work-head--split .factbar { margin-top: 0; }
+  .c2 .tx-study > div { padding: .85rem .72rem; }
+  .c2 .tx-study dd { font-size: 1rem; }
+  .c2 .tx-study dt { letter-spacing: .055em; }
+}
+
+.c2-nav a[aria-current]:last-child::before { right: 0; }
+.c2 .bio p:first-child, .c2 .work-body h2 { text-wrap: balance; }
+.c2 .bio a { white-space: nowrap; }
