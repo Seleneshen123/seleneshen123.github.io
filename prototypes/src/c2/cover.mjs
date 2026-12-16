@@ -1,7 +1,7 @@
 // The homepage: a cinematic cover, not a summary of the portfolio.
 // Name, identity, one-line introduction, the tarot scene, navigation and the
 // way on to chapter 02.
-export function cover({ header, head, assets = '../../assets/' }) {
+export function cover({ contactLinks, header, head, assets = '../../assets/' }) {
   const tarot = assets + 'projects/generate-deeplight-games/tarot-card-design-v2-tight-758.webp';
   const extra = `<script>document.documentElement.classList.add('js-anim');try{var gc=document.createElement('canvas');if(gc.getContext('webgl2')||gc.getContext('webgl'))document.documentElement.classList.add('gl')}catch(e){}</script>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
@@ -17,15 +17,30 @@ export function cover({ header, head, assets = '../../assets/' }) {
 ${head(extra)}
 <body class="c2 is-chapter is-cover ch-01" data-chapter-index="0" data-chapter-name="Home">
 ${header}
-<main id="main" class="cover">
+<main id="main" class="cover-main">
+  <div class="cover">
   <div class="stage scene"><canvas aria-hidden="true"></canvas><img class="scene-poster" src="${tarot}" width="758" height="1476" alt="The tarot card designed by Caiyi Shen for Generate / Deeplight Games: an ornate gold frame with crescent moons and four-pointed stars around an arched compass-star panel above a cream text panel." fetchpriority="high"></div>
   <h1 class="cover-name"><span class="w w1">Caiyi</span> <span class="w w2">Shen</span></h1>
   <div class="cover-meta">
-    <p class="cover-role">Game Designer<i>·</i>Player Experience Researcher<i>·</i>Artist</p>
+    <p class="cover-role"><span>Game Designer</span><i>·</i><span>Player Experience Researcher</span><i>·</i><span>Artist</span></p>
   </div>
   <a class="cover-credit" href="projects/generate-deeplight-games.html#tarot-card">Tarot card<br>original artwork · Deeplight Games</a>
-  <a class="c2-next" data-next-chapter href="research.html"><span class="nl">Scroll to continue</span><span class="nt"><b>02</b>Research</span><span class="np"><i></i></span></a>
+  <a class="c2-next" href="#about"><span class="nl">Scroll to continue</span><span class="nt">About me ↓</span></a>
+  </div>
+  <section class="about" id="about" aria-labelledby="about-title">
+    <div><p class="eyebrow">About me</p><h2 id="about-title">Hi, I’m Caiyi.</h2></div>
+    <div class="bio">
+      <p>I design games and study how people learn through play. I’m especially curious about what players can do on their own once the game ends.</p>
+      <p>I studied psychology at the University of Wisconsin–Madison and I’m now pursuing an M.S. in Game Science and Design at Northeastern University.</p>
+      <p>When I taught Chinese characters, I noticed that some children were still developing the fine motor skills they needed to write. That experience led me to design <a href="works/echoes-of-chinese-characters.html">a tabletop game</a> where children build characters by hand. At <a href="research/neural-entrainment.html">QLAB</a>, I bring the same interest in how children learn to the design of visual stimuli for EEG experiments.</p>
+    </div>
+  </section>
 </main>
+<footer class="page-foot">
+  <nav aria-label="Next section"><a class="onward-link" data-next-chapter href="research.html"><span class="onward-label">Next</span><span class="onward-title">Research <span class="arrow" aria-hidden="true">→</span></span></a></nav>
+  ${contactLinks}
+  <p class="colophon">&copy; <span data-year>2026</span> Caiyi Shen</p>
+</footer>
 </body>
 </html>
 `;

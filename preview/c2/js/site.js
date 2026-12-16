@@ -41,6 +41,13 @@ const TAG_PREFIX = '#tag=';
       const tags = (p.dataset.tags || '').split(/\s+/);
       const match = !active || tags.includes(active);
       p.hidden = !match;
+      const project = p.querySelector('a.stretch');
+      if (project) {
+        const url = new URL(project.href);
+        if (active) url.searchParams.set('tag', active);
+        else url.searchParams.delete('tag');
+        project.href = url;
+      }
       if (match) shown += 1;
     });
 
@@ -78,7 +85,7 @@ const TAG_PREFIX = '#tag=';
 
   const fromHash = () =>
     location.hash.startsWith(TAG_PREFIX)
-      ? decodeURIComponent(location.hash.slice(TAG_PREFIX.length))
+      ? location.hash.slice(TAG_PREFIX.length)
       : null;
 
   chips.forEach((chip) => {
