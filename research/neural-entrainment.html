@@ -34,7 +34,7 @@
     <header class="work-head">
       <p class="eyebrow">Research</p>
       <h1>Neural Entrainment</h1>
-      <p class="work-line">How do you make a language experiment engaging for a child when even a blinking character can add a rhythm to the task? I adapted a PsychoPy experiment for children and built a new interface around a piggy bank.</p>
+      <p class="work-line">How do you make a language experiment engaging for a child when even a blinking character can add a rhythm to the task? I adapted a PsychoPy experiment for children and designed two visual themes for the same task, Piggy Bank and Jellyfish.</p>
       <ul class="chips">
         <li><span class="chip">EEG</span></li>
         <li><span class="chip">Statistical Learning</span></li>
@@ -59,32 +59,55 @@
       </dl>
     </header>
     <nav class="jump" aria-label="On this page">
-      <a href="#piggy">Piggy Bank v11</a>
+      <a href="#themes">Visual themes</a>
+      <a href="#session">Session flow</a>
       <a href="#question">Research question</a>
-      <a href="#directions">Jellyfish</a>
+      <a href="#constraint">Design constraints</a>
       <a href="#implementation">Timing</a>
       <a href="#status">Status</a>
     </nav>
 
     <div class="work-body">
-      <section id="piggy" aria-labelledby="piggy-title">
-        <div class="split">
-          <div class="prose">
-            <p class="eyebrow">Pilot interface · v11</p>
-            <h2 id="piggy-title">A piggy bank for quiet moments</h2>
-            <p>I wanted a child to recognize the same character from the instructions through the quiet parts of the session. I carried the piggy bank’s rounded shapes and pastel colors into the buttons, panels and prompts.</p>
-            <p>During rest, the pig blinks and moves its ears at irregular intervals. During learning, the motion of a coin dropping into the bank follows the timing of each condition. I kept that movement separate from the timed learning task, where an extra beat could change what the child sees alongside the speech.</p>
-          </div>
-          <figure class="lab-figure"><img src="../assets/research/neural-entrainment/v11-piggy-1440.webp" srcset="../assets/research/neural-entrainment/v11-piggy-720.webp 720w, ../assets/research/neural-entrainment/v11-piggy-1440.webp 1440w" sizes="(max-width: 760px) 90vw, 46vw" width="1440" height="810" alt="The pink piggy bank at rest beside books and a plant on a light blue background." loading="eager" decoding="async">
-            <figcaption class="figcap">The resting screen, caught mid-blink.</figcaption>
+      <section id="themes" aria-labelledby="themes-title">
+        <h2 id="themes-title">Two visual themes for one listening task</h2>
+        <div class="prose prose--wide">
+          <p>What can change when the timing has to stay the same? I used color, character and setting to give each version its own feel. In both, the child watches the center of the screen while the experiment controls when movement and speech coincide.</p>
+        </div>
+        <div class="lab-pair theme-pair">
+          <figure class="lab-figure" id="piggy">
+            <h3>Piggy Bank</h3>
+            <img src="../assets/research/neural-entrainment/v11-piggy-1440.webp" srcset="../assets/research/neural-entrainment/v11-piggy-720.webp 720w, ../assets/research/neural-entrainment/v11-piggy-1440.webp 1440w" sizes="(max-width: 760px) 90vw, 46vw" width="1440" height="810" alt="The pink piggy bank at rest beside books and a plant on a light blue background." loading="eager" decoding="async">
+            <figcaption>Rounded shapes and pastel colors carry through from the piggy bank to the prompts. At rest, the pig blinks and wiggles its ears at irregular intervals. During learning, the coin drop follows the timing of the condition.</figcaption>
+          </figure>
+          <figure class="lab-figure" id="directions">
+            <h3>Jellyfish</h3>
+            <img src="../assets/research/neural-entrainment/stimulus.jpg" alt="A glowing jellyfish floating in a dark blue field of particles." width="1600" height="900" loading="eager" decoding="async">
+            <figcaption>A soft glow outlines the jellyfish against deep blue water. I designed a continuous floating motion and timed the changes in its shadow and reflection to the same cycle, so they don’t add a separate beat.</figcaption>
           </figure>
         </div>
-        <div class="lab-pair">
-          <figure class="lab-figure"><img src="../assets/research/neural-entrainment/v11-equipment-1440.webp" srcset="../assets/research/neural-entrainment/v11-equipment-720.webp 720w, ../assets/research/neural-entrainment/v11-equipment-1440.webp 1440w" sizes="(max-width: 760px) 90vw, 640px" width="1440" height="810" alt="Equipment check showing connected headphones, Test audio, and a stable 60 Hz display." loading="lazy" decoding="async">
-            <figcaption><strong>Before the session</strong> I added a headphone check, an audio test and a refresh-rate readout so the researcher can catch setup problems before starting.</figcaption>
+      </section>
+
+      <section id="session" aria-labelledby="session-title">
+        <h2 id="session-title">Guiding a child through the session</h2>
+        <div class="lab-pair lab-instructions">
+          <figure class="lab-figure">
+            <img src="../assets/research/neural-entrainment/v11-instructions-1440.webp" srcset="../assets/research/neural-entrainment/v11-instructions-720.webp 720w, ../assets/research/neural-entrainment/v11-instructions-1440.webp 1440w" sizes="(max-width: 760px) 90vw, 640px" width="1440" height="810" alt="The piggy bank beside the Part 2 prompt to watch the animation and listen carefully." loading="lazy" decoding="async">
+            <figcaption><strong>Piggy Bank · Listening</strong>The prompt asks the child to watch the animation and listen carefully.</figcaption>
           </figure>
-          <figure class="lab-figure"><img src="../assets/research/neural-entrainment/v11-instructions-1440.webp" srcset="../assets/research/neural-entrainment/v11-instructions-720.webp 720w, ../assets/research/neural-entrainment/v11-instructions-1440.webp 1440w" sizes="(max-width: 760px) 90vw, 640px" width="1440" height="810" alt="The piggy bank beside the Part 2 prompt to watch the animation and listen carefully." loading="lazy" decoding="async">
-            <figcaption><strong>Instructions and breaks</strong> The next task fits on one screen. During breaks, an elapsed timer keeps counting past one minute so the child can take more time.</figcaption>
+          <figure class="lab-figure">
+            <img src="../assets/research/neural-entrainment/psychopy-part1.jpg" alt="Jellyfish above the Part 1 instructions to relax and watch the center of the screen in silence." width="1500" height="988" loading="lazy" decoding="async">
+            <figcaption><strong>Jellyfish · Rest</strong>The prompt asks the child to sit still and look at the center of the screen. It also tells them to expect silence.</figcaption>
+          </figure>
+        </div>
+        <div class="split">
+          <div class="prose">
+            <h3>Equipment and breaks in v11</h3>
+            <p>I added an Equipment Check screen so the researcher can check the display refresh rate, confirm the headphones are connected and test the audio before starting.</p>
+            <p>When a child needs a break, the timer counts up. It keeps going past one minute so the researcher can wait until the child is ready.</p>
+          </div>
+          <figure class="lab-figure">
+            <img src="../assets/research/neural-entrainment/v11-equipment-1440.webp" srcset="../assets/research/neural-entrainment/v11-equipment-720.webp 720w, ../assets/research/neural-entrainment/v11-equipment-1440.webp 1440w" sizes="(max-width: 760px) 90vw, 640px" width="1440" height="810" alt="Equipment check showing connected headphones, Test audio, and a stable 60 Hz display." loading="lazy" decoding="async">
+            <figcaption>Equipment Check before a session.</figcaption>
           </figure>
         </div>
       </section>
@@ -94,7 +117,7 @@
           <div class="prose">
             <h2>Research question</h2>
             <p>The paradigm I am adapting comes from work by Batterink, Mulgrew and Gibbings. The adult study asks whether neural entrainment is only a signature that shows up <em>after</em> learning has happened, or whether rhythmic alignment can actively support statistical learning itself.</p>
-            <p>Adults listened to continuous speech streams containing repeating word structure while watching visual stimulation that was rhythmically congruent, incongruent, or static. The original work reported stronger entrainment at the relevant rhythm under congruent stimulation, and greater sensitivity to the hidden statistical structure on later implicit-learning measures.</p>
+            <p>Adults listened to continuous speech streams containing repeating word structure while watching visual stimulation that was rhythmically congruent, incongruent, or static. The researchers reported stronger entrainment at the relevant rhythm under congruent stimulation, and greater sensitivity to the hidden statistical structure on later implicit-learning measures.</p>
             <p>My part of the project starts with a practical question. Which parts of the task can I change to make it easier for a child to follow?</p>
           </div>
           <div class="aside">
@@ -124,31 +147,11 @@
         </dl>
       </section>
 
-      <section id="directions">
-        <h2>The original jellyfish theme</h2>
-        <figure class="lab-figure lab-legacy">
-          <img src="../assets/research/neural-entrainment/stimulus.jpg" alt="A glowing jellyfish floating in a dark blue field of particles." width="1600" height="900" loading="lazy">
-          <figcaption class="figcap">An alternative with a dimmer palette and a continuous floating motion. Which theme children find easier to watch is an open question.</figcaption>
-        </figure>
-        <div class="split split--overview">
-          <div class="prose">
-            <p>I explored several low-arousal directions: levitating capsules, small light-based creatures, a simplified robot, and a glowing jellyfish. The criteria were the same each time. It has to hold a child&rsquo;s gaze without becoming a story event, it has to loop cleanly, and it has to look the same on every cycle.</p>
-            <p>I kept the jellyfish as a second visual theme. Its silhouette reads instantly at low contrast, its motion is naturally continuous rather than eventful, and a soft ambient glow can carry the cycle without a hard visual accent that a child would start anticipating.</p>
-            <p>The earlier jellyfish animation followed a fixed timing plan. For a 5.4-second loop at 60 fps and an approximately 1.11 Hz structure, the movement, the shadow, the reflection, and every other repeated visual change have to stay locked to that cycle so none of them introduces a competing beat.</p>
-          </div>
-          <div class="aside">
-            <figure class="media-frame">
-              <img src="../assets/research/neural-entrainment/psychopy-part1.jpg" alt="The PsychoPy instruction screen for Part 1, showing the jellyfish stimulus above the text: time to relax, sit still and look at the centre of the screen, there will be no sounds during this part." width="1500" height="988" loading="lazy" decoding="async">
-            </figure>
-            <p class="figcap">The earlier Part 1 screen pairs the jellyfish with a short instruction to sit still and watch.</p>
-          </div>
-        </div>
-      </section>
-
       <section class="section--railed" id="implementation">
         <h2>Implementation and synchronization</h2>
         <div class="prose prose--wide">
           <p>I develop and validate the PsychoPy stimulus presentation, synchronizing artificial-language speech with child-friendly visual cycles and integrating EEG event markers through Lab Streaming Layer (LSL). The workflow includes controlled pauses, scheduled breaks, and timing validation.</p>
+          <p>For example, the jellyfish loops every 5.4 seconds at 60 frames per second. That gives me 324 frames for six cycles at about 1.11 Hz. I check the loop boundary for a visible jump that could give the child another timing cue.</p>
           <p>Pre-rendered and script-controlled animation approaches have different tradeoffs in playback consistency and frame-level timing. I use repeatable simulation tests and troubleshooting documentation to check stimulus stability and experimental reproducibility.</p>
         </div>
       </section>
