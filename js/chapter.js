@@ -1,13 +1,13 @@
 /* Chapter navigation for C2.
  * Each chapter is its own page and URL. When a visitor reaches the end of a
- * chapter and keeps scrolling deliberately, a progress line fills and the next
+ * chapter and keeps scrolling deliberately, the next
  * chapter loads (a normal navigation, so Back/Forward work). Nothing is
  * intercepted while reading, inside PDFs, lightboxes, videos or form fields,
  * and the next chapter is always reachable by its link or the menu.
  */
 (() => {
   'use strict';
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
   /* Menu (mobile index) */
   const btn = document.querySelector('[data-c2-menu]'), panel = document.getElementById('c2-index');
@@ -27,34 +27,29 @@
     addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { set(false); btn.focus(); } });
   }
 
-  /* Scroll cue. Chapter pages, and detail pages whose <main> asks for one with
-   * data-scroll-cue, show a quiet "keep scrolling" hint while the visitor is at
-   * the top of a long page. It is shown once per page view, never restarts, and
-   * goes away on the first deliberate move down (wheel, keys, touch, scroll, or
-   * focus moving into an embedded game). Purely decorative: aria-hidden, no
-   * pointer events, nothing is scrolled for the visitor. */
-  const mainEl = document.getElementById('main');
-  const wantsCue = !document.body.classList.contains('is-cover') && (document.body.classList.contains('is-chapter') || !!(mainEl && mainEl.hasAttribute('data-scroll-cue')));
-  if (wantsCue && scrollY < 40 && document.documentElement.scrollHeight > innerHeight * 1.5) {
-    const cue = document.createElement('div');
-    cue.className = 'scroll-cue'; cue.setAttribute('aria-hidden', 'true');
-    cue.innerHTML = '<span class="scroll-cue-t">Scroll to explore the next section</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 5l4.5 4.5L11.5 5"/></svg>';
-    const heading = document.querySelector('.page-head, .page--cocoa .work-head');
-    if (heading) heading.append(cue);
-    else document.body.append(cue);
-    let gone = false, ty = null;
-    const opts = { passive: true };
-    const off = () => { removeEventListener('wheel', onWheel, opts); removeEventListener('keydown', onKey); removeEventListener('scroll', onScroll, opts); removeEventListener('touchstart', onTS, opts); removeEventListener('touchmove', onTM, opts); removeEventListener('blur', onBlur); };
-    const dismiss = () => { if (gone) return; gone = true; off(); cue.classList.add('is-gone'); cue.classList.remove('is-on'); setTimeout(() => cue.remove(), reduce ? 0 : 600); };
-    function onWheel(e) { if (e.deltaY > 0) dismiss(); }
-    function onKey(e) { if (['ArrowDown', 'PageDown', ' ', 'Spacebar', 'End'].includes(e.key) && !e.altKey && !e.ctrlKey && !e.metaKey) dismiss(); }
-    function onScroll() { if (scrollY > 60) dismiss(); }
-    function onTS(e) { ty = e.touches[0].clientY; }
-    function onTM(e) { if (ty != null && ty - e.touches[0].clientY > 24) dismiss(); }
-    function onBlur() { setTimeout(() => { if (document.activeElement && document.activeElement.tagName === 'IFRAME') dismiss(); }, 0); }
-    addEventListener('wheel', onWheel, opts); addEventListener('keydown', onKey); addEventListener('scroll', onScroll, opts);
-    addEventListener('touchstart', onTS, opts); addEventListener('touchmove', onTM, opts); addEventListener('blur', onBlur);
-    requestAnimationFrame(() => requestAnimationFrame(() => { if (!gone) cue.classList.add('is-on'); }));
+  // A real section link stays in the heading and remains usable on return.
+  const heading = document.querySelector('.is-chapter .page-head, [data-scroll-cue] .work-head');
+  const destination = document.querySelector('#projects, #featured, #two-d, #cv-education, #structure');
+  if (heading && destination) {
+    const cue = document.createElement('a');
+    cue.className = 'scroll-cue';
+    cue.href = '#' + destination.id;
+    cue.innerHTML = '<span class="down-icon" aria-hidden="true">↓</span>';
+    cue.append(({ projects: 'Explore projects', featured: 'Explore games', 'two-d': 'View gallery',
+      'cv-education': 'Read text version', structure: 'Explore the game' })[destination.id]);
+    heading.append(cue);
+    // Filtering can hide the first group of games entirely.
+    if (destination.id === 'featured') {
+      const sync = () => {
+        const first = document.querySelector('.band[id]:not([hidden])');
+        cue.hidden = !first;
+        if (first) cue.href = '#' + first.id;
+      };
+      sync();
+      new MutationObserver(sync).observe(document.querySelector('main'), {
+        subtree: true, attributes: true, attributeFilter: ['hidden']
+      });
+    }
   }
 
   /* Embedded game ([data-game-embed]). Without JavaScript, or where the frame
@@ -79,7 +74,33 @@
         clearTimeout(timer);
         let ok = true;
         try { ok = !!frame.contentDocument && !!frame.contentDocument.getElementById('root'); } catch (_) { ok = true; }
-        if (!ok) fail('The game could not be loaded here. Open it in a new tab instead.');
+        if (!ok) return fail('The game could not be loaded here. Open it in a new tab instead.');
+        // Only contain scroll after the visitor enters the game. While passing
+        // over an unfocused frame the surrounding article still scrolls.
+        const doc = frame.contentDocument;
+        if (!doc) return;
+        const win = doc.defaultView;
+        const contain = () => {
+          doc.documentElement.style.overscrollBehaviorY = doc.hasFocus() ? 'contain' : '';
+        };
+        win.addEventListener('focus', contain);
+        win.addEventListener('blur', contain);
+        contain();
+        win.addEventListener('keydown', event => {
+          if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey ||
+              event.target.closest?.('input, textarea, select, [contenteditable], [role="slider"]')) return;
+          if (event.key === 'Escape' && !document.fullscreenElement && !doc.querySelector('dialog[open], [role="dialog"]')) {
+            box.querySelector('.game-bar a')?.focus({ preventScroll: true });
+            return;
+          }
+          if (!['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' ', 'Home', 'End'].includes(event.key)) return;
+          if (event.key === ' ' && event.target.closest?.('button, summary, [role="button"]')) return;
+          // Let controls and scrollable game panels handle their own keys.
+          for (let el = event.target; el; el = el.parentElement) {
+            if (el.scrollHeight > el.clientHeight && /auto|scroll/.test(win.getComputedStyle(el).overflowY)) return;
+          }
+          event.preventDefault();
+        });
       });
       timer = setTimeout(() => fail('The game is taking too long to load here. Open it in a new tab instead.'), 30000);
       frame.src = src;
@@ -144,64 +165,124 @@
 
   const link = document.querySelector('[data-next-chapter]');
   if (!link) return;
-  // Home now has a second section and the same scroll boundary as other chapters.
-  const NEXT = { 'research.html': ['02', 'Research'], 'game-design.html': ['03', 'Game Design'], 'art.html': ['04', '2D & 3D Art'], 'community.html': ['05', 'Community & Content'], 'cv.html': ['06', 'CV'], 'contact.html': ['07', 'Contact'] };
-  const target = link.getAttribute('href'); const meta = NEXT[target.split('/').pop()];
-  if (!meta) return;
+  // The footer itself is the control. Contact links stay visible and clickable.
+  const chapter = document.querySelector('.c2-nav a[href="' + link.getAttribute('href') + '"]');
+  link.querySelector('.onward-label').textContent = 'Next chapter' + (chapter ? ' · ' + chapter.dataset.chapter : '');
+  link.insertAdjacentHTML('beforeend', `
+    <span class="continue-action">
+      <span class="gesture"><span>Scroll down or click</span><span>Swipe up or tap</span></span>
+      <span class="down-icon" aria-hidden="true">↓</span>
+    </span>`);
+  const about = document.querySelector('.cover + #about');
+  const gestures = link.querySelectorAll('.gesture span');
+  const atEnd = () => scrollY + innerHeight >= document.documentElement.scrollHeight - 32;
+  const blocked = el => el?.closest?.('object, iframe, video, audio, embed, input, textarea, select, dialog, [contenteditable], [data-no-chapter]') ||
+    document.querySelector('[data-lightbox-root]:not([hidden]), dialog[open]') || (panel && !panel.hidden);
+  const modified = e => e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey;
+  const passive = { passive: true };
+  let wasReady, collecting = false, going = false, sum = 0, idle, pull, coverTimer, coverStart = false;
+  const progress = value => link.style.setProperty('--progress', Math.min(1, Math.max(0, value)));
+  const reset = () => {
+    collecting = false;
+    clearTimeout(idle);
+    sum = 0;
+    progress(0);
+  };
+  const go = () => {
+    if (going) return;
+    going = true;
+    progress(1);
+    location.assign(link.href);
+  };
+  const update = () => {
+    const ready = atEnd();
+    if (ready !== wasReady) {
+      wasReady = ready;
+      link.classList.toggle('is-ready', ready);
+      gestures[0].textContent = ready ? 'Scroll down or click' : 'Keep scrolling or click';
+      gestures[1].textContent = ready ? 'Swipe up or tap' : 'Keep swiping or tap';
+    }
+    if (!ready && (sum || pull?.end)) { pull = null; reset(); }
+  };
+  addEventListener('scroll', update, passive);
+  addEventListener('resize', update, passive);
+  addEventListener('pageshow', () => { going = false; reset(); update(); });
+  update();
 
-  // The floating hint is independent of the About link on the cover.
-  let bar = link.querySelector('.np i');
-  let hint = null;
-  {
-    hint = document.createElement('div'); hint.className = 'chapter-hint'; hint.setAttribute('aria-hidden', 'true');
-    hint.innerHTML = `<span class="c2-next"><span class="nl">Next chapter</span><span class="nt"><b>${meta[0]}</b>${meta[1]}</span><span class="np"><i></i></span></span>`;
-    document.body.append(hint); bar = hint.querySelector('.np i');
-  }
-  const THRESHOLD = 520;           // px of deliberate scroll beyond the end
-  let intent = 0, atEndSince = 0, idle = 0, going = false;
-  const ARM_MS = 650;
-  let lastWheel = 0, armed = false;
-  const atEnd = () => innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
-  const setP = p => { const v = Math.max(0, Math.min(1, p)); (hint || link).style.setProperty('--progress', v.toFixed(3)); if (bar) bar.parentElement.style.setProperty('--progress', v.toFixed(3)); if (hint) hint.classList.toggle('is-on', v > 0.02 || (atEnd() && document.documentElement.scrollHeight > innerHeight * 1.2)); };
-  const blocked = el => !!(el && el.closest && el.closest('object, iframe, video, audio, embed, input, textarea, select, dialog, [data-lightbox-root]:not([hidden]), .c2-index:not([hidden]), [data-no-chapter]')) || !!document.querySelector('[data-lightbox-root]:not([hidden])') || (panel && !panel.hidden);
-  const go = () => { if (going) return; going = true; setP(1); location.href = target; };
-  const relax = () => { clearTimeout(idle); idle = setTimeout(() => { intent = 0; setP(0); }, 900); };
-  const onScroll = () => { if (atEnd()) { if (!atEndSince) atEndSince = performance.now(); } else { atEndSince = 0; intent = 0; setP(0); armed = false; } };
-  addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  // Complete a short, intentional scroll from the top of the cover. A longer
+  // gesture can travel as far as the reader wants. Never pull them back up.
+  const cancelCover = () => { clearTimeout(coverTimer); coverStart = false; };
+  const finishCover = () => {
+    if (!coverStart) return;
+    clearTimeout(coverTimer);
+    coverTimer = setTimeout(() => {
+      cancelCover();
+      if (!blocked(document.activeElement) && scrollY >= 32 && about.getBoundingClientRect().top > 96)
+        about.scrollIntoView({behavior: reduced.matches ? 'instant' : 'smooth'});
+    }, 110);
+  };
+  addEventListener('pointerdown', cancelCover, passive);
 
-
-  // Wheel / trackpad. The gesture that carries the visitor to the end of a
-  // chapter can never continue past it: the boundary only "arms" after the
-  // wheel has been completely still for ARM_MS while at the end. Trackpad and
-  // mouse momentum keep emitting events, so a reading fling cannot arm it.
+  // Only count a new gesture near the bottom. Ignore the decelerating tail
+  // of a trackpad fling. A fresh notch or short renewed push responds at once.
+  let last = -Infinity, previous = 0;
   addEventListener('wheel', e => {
-    const now = performance.now(), quiet = now - lastWheel; lastWheel = now;
-    if (going || blocked(e.target)) return;
-    if (e.deltaY < 0) { armed = false; intent = 0; setP(0); return; }
-    if (!atEnd()) { armed = false; return; }
-    if (!armed) { if (quiet >= ARM_MS && atEndSince && now - atEndSince >= ARM_MS) armed = true; else return; }
-    const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
-    intent += Math.min(dy, 120); setP(intent / THRESHOLD); relax();
-    if (intent >= THRESHOLD) go();
-  }, { passive: true });
+    const now = performance.now(), gap = now - last, prior = previous;
+    const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1;
+    const dy = e.deltaY * unit;
+    last = now; previous = dy;
+    if (going || modified(e) || blocked(e.target) || dy <= 0 || Math.abs(e.deltaX) >= e.deltaY) {
+      cancelCover(); reset(); return;
+    }
+    if (!wasReady || !atEnd()) {
+      if (sum) reset();
+      if (about && scrollY <= dy + 2 && gap >= 140) coverStart = true;
+      finishCover();
+      collecting = false;
+      return;
+    }
+    cancelCover();
+    const notch = gap >= 60 && dy >= 40 && dy === prior;
+    const renewed = prior >= 0 && prior < 10 && dy >= 16 && dy > prior * 2;
+    if (!collecting && gap < 140 && !notch && !renewed) return;
+    collecting = true;
+    sum += dy;
+    progress(sum / 40);
+    clearTimeout(idle);
+    idle = setTimeout(reset, 650);
+    if (sum >= 40) go();
+  }, passive);
 
-  // Touch: pull up beyond the end.
-  let y0 = null;
-  addEventListener('touchstart', e => { y0 = atEnd() && !blocked(e.target) ? e.touches[0].clientY : null; }, { passive: true });
-  addEventListener('touchmove', e => { if (y0 == null || going) return; const pull = y0 - e.touches[0].clientY; if (pull > 0) setP(pull / 180); }, { passive: true });
-  addEventListener('touchend', e => { if (y0 == null) return; const pull = y0 - (e.changedTouches[0]?.clientY ?? y0); y0 = null; if (pull >= 180) go(); else setP(0); });
+  // Start at the foot of the page and release to continue. A swipe that
+  // merely reaches the footer cannot turn the page. Pinches and pans cancel.
+  addEventListener('touchstart', e => {
+    cancelCover(); pull = null; reset();
+    if (going || e.touches.length !== 1 || blocked(e.target)) return;
+    const t = e.touches[0];
+    if (atEnd() || (about && scrollY <= 2)) pull = { x: t.clientX, y: t.clientY, end: atEnd() };
+  }, passive);
+  const distance = t => {
+    if (!pull || !t) return 0;
+    const dy = pull.y - t.clientY;
+    return dy > Math.abs(pull.x - t.clientX) ? dy : 0;
+  };
+  addEventListener('touchmove', e => {
+    if (pull?.end) progress(distance(e.touches[0]) / 48);
+  }, passive);
+  addEventListener('touchcancel', () => { pull = null; reset(); }, passive);
+  addEventListener('touchend', e => {
+    if (!pull) return;
+    const dy = distance(e.changedTouches[0]), end = pull.end;
+    pull = null; reset();
+    if (blocked(e.target) || e.defaultPrevented) return;
+    if (end && atEnd() && dy >= 48) go();
+    else if (!end && dy >= 40) { coverStart = true; finishCover(); }
+  }, passive);
 
-  // Keyboard: at the end, PageDown / Space / ↓ twice continues.
-  let presses = 0;
   addEventListener('keydown', e => {
-    if (e.repeat || e.defaultPrevented || document.activeElement.closest('button, summary') || going || blocked(document.activeElement) || e.altKey || e.ctrlKey || e.metaKey) return;
-    if (!['PageDown', ' ', 'ArrowDown', 'Spacebar'].includes(e.key) || !atEnd()) { presses = 0; return; }
-    if (performance.now() - atEndSince < 300) return;
-    presses++; setP(presses / 2); relax(); if (presses >= 2) go();
+    cancelCover();
+    if (going || e.repeat || modified(e) || blocked(e.target) ||
+        e.target.closest?.('button, summary, [role="button"]')) return;
+    if (atEnd() && ['PageDown', ' ', 'ArrowDown'].includes(e.key)) { e.preventDefault(); go(); }
   });
-
-  // The explicit link always works immediately.
-  link.addEventListener('click', () => { going = true; });
-  if (reduce && bar) bar.style.transition = 'none';
 })();
