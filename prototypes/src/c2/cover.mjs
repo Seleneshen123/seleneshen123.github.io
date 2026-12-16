@@ -30,9 +30,10 @@ ${header}
   <section class="about" id="about" aria-labelledby="about-title">
     <div><p class="eyebrow">About me</p><h2 id="about-title">Hi, I’m Caiyi.</h2></div>
     <div class="bio">
-      <p>I design games and study how people learn through play. I’m especially curious about what players can do on their own once the game ends.</p>
+      <p>I design games, draw characters, and study how people play.</p>
       <p>I studied psychology at the University of Wisconsin–Madison and I’m now pursuing an M.S. in Game Science and Design at Northeastern University.</p>
-      <p>When I taught Chinese characters, I noticed that some children were still developing the fine motor skills they needed to write. That experience led me to design <a href="works/echoes-of-chinese-characters.html">a tabletop game</a> where children build characters by hand. At <a href="research/neural-entrainment.html">QLAB</a>, I bring the same interest in how children learn to the design of visual stimuli for EEG experiments.</p>
+      <p>When I taught Chinese characters, I noticed that some children were still developing the fine motor skills they needed to write. That experience led me to design <a href="works/echoes-of-chinese-characters.html">a tabletop game</a> where children build characters by hand.</p>
+      <p>For <a href="projects/threshold.html">Threshold</a>, I designed a playtest to see how players used clues to navigate a changing neighborhood. At <a href="research/neural-entrainment.html">QLAB</a>, I design visual stimuli for EEG experiments with children.</p>
     </div>
   </section>
 </main>

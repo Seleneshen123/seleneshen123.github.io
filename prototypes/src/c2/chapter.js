@@ -28,16 +28,29 @@
   }
 
   // A real section link stays in the heading and remains usable on return.
-  const heading = document.querySelector('.is-chapter .page-head, [data-scroll-cue] .work-head');
-  const destination = document.querySelector('#projects, #featured, #two-d, #cv-education, #structure');
+  const heading = document.querySelector('.is-chapter .page-head');
+  const destination = document.querySelector('#projects, #featured, #two-d, #cv-education');
   if (heading && destination) {
     const cue = document.createElement('a');
     cue.className = 'scroll-cue';
     cue.href = '#' + destination.id;
     cue.innerHTML = '<span class="down-icon" aria-hidden="true">↓</span>';
     cue.append(({ projects: 'Explore projects', featured: 'Explore games', 'two-d': 'View gallery',
-      'cv-education': 'Read text version', structure: 'Explore the game' })[destination.id]);
+      'cv-education': 'Read text version' })[destination.id]);
     heading.append(cue);
+    // Keep the existing CV anchors usable when the HTML version is collapsed.
+    const cv = destination.closest('details.cv-text');
+    if (cv) {
+      cue.addEventListener('click', () => { cv.open = true; });
+      const reveal = () => {
+        const section = document.getElementById(location.hash.slice(1));
+        if (!section || !cv.contains(section) || cv.open) return;
+        cv.open = true;
+        section.scrollIntoView();
+      };
+      addEventListener('hashchange', reveal);
+      reveal();
+    }
     // Filtering can hide the first group of games entirely.
     if (destination.id === 'featured') {
       const sync = () => {
