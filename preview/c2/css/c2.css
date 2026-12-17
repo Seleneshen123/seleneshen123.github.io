@@ -395,10 +395,43 @@ main#main { padding-top: var(--bar); }
 
 .game-embed .game-live { display: none; }
 .game-embed.is-embedded .game-live { display: inline; }
+/* Cocoa Quest film and design process */
+.page--cocoa .cq-film { background: none; overflow: visible; scroll-margin-top: calc(var(--bar) + 1rem); }
+.cq-film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; }
+.cq-film .figcap, .cq-sheets { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; }
+.cq-film .figcap { justify-content: space-between; }
+.page--cocoa .work-head .factbar { margin-top: 1.6rem; }
+@media (min-width: 1024px) {
+  .page--cocoa .cq-film { grid-column: 7 / -1; }
+  .page--cocoa .work-head .factbar { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.cq-process { display: grid; grid-template-columns: 1fr .99fr 1.28fr; gap: clamp(.6rem, 1.2vw, 1.1rem); max-width: 54rem; }
+.cq-kit { grid-template-columns: 1.432fr .698fr .75fr; }
+.cq-process figure, .cq-film, .cq-story, .cq-tray, .page--cocoa .work-head-main { min-width: 0; }
+.cq-indicator { max-width: 44rem; }
+.page--cocoa .figcap { font-size: .92rem; }
+.cq-process a, .cq-story > a { display: block; cursor: zoom-in; }
+.cq-process img, .cq-story img, .cq-tray img { display: block; width: 100%; height: auto; }
+.cq-credit { color: var(--ink-muted); font-size: .9rem; margin: 0; }
+.cq-story { max-width: 560px; }
+.cq-tray { max-width: 26rem; }
+.cq-roles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem 1.5rem; list-style: none; margin: 0; padding: 0; }
+@media (max-width: 680px) { .cq-roles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; } }
+.cq-roles li { border-top: 1px solid var(--line-strong); padding-top: .65rem; color: var(--ink); }
+@media (max-width: 1023px) {
+  .cq-process, .cq-credit, .cq-story, .cq-tray { margin-block: 1.3rem; }
+}
+@media (max-width: 599px) {
+  .cq-process { grid-template-columns: 1fr 1fr; }
+  .cq-process:not(.cq-kit) figure:last-child, .cq-kit figure:first-child { grid-column: 1 / -1; }
+  .cq-process:not(.cq-kit) figure:last-child { max-width: 18rem; }
+  .cq-kit figure:first-child { max-width: 23rem; }
+  .cq-process .figcap { margin-top: .4rem; }
+}
 /* Cocoa Quest: the structural illustration sits beside its part list on wide screens. */
 .cq-structure { display: grid; gap: 1.2rem var(--col-gap); align-items: center; }
 .cq-structure .media-frame { display: grid; place-items: center; padding: clamp(.8rem, 2vw, 1.6rem); background: #f1ece3; }
-.cq-structure img { width: auto; max-width: 100%; max-height: min(82vh, 900px); height: auto; display: block; }
+.cq-structure img { object-fit: contain; width: auto; max-width: 100%; max-height: min(72vh, 540px); height: auto; display: block; }
 @media (min-width: 1024px) { .cq-structure { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
 .cq-parts { margin: 0; padding-left: 1.2rem; color: var(--ink-soft); line-height: 1.6; }
 .cq-parts li + li { margin-top: .45rem; }
