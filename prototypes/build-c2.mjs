@@ -67,17 +67,29 @@ function header(pageRel, currentIdx) {
 <header class="c2-bar">
   <a class="c2-mark" href="${up}index.html"><span class="c2-mark-n">Caiyi Shen</span></a>
   <nav class="c2-nav" aria-label="Chapters">${nav}</nav>
+  <div class="page-dial" role="group" aria-label="Page position" data-no-chapter hidden>
+    <button type="button" aria-label="Back to top" data-edge="top">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14M6 13l6-6 6 6M12 7v14"/></svg>
+    </button>
+    <div class="dial-meter" role="progressbar" aria-label="Page scroll progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><circle class="dial-arc" cx="24" cy="24" r="22" pathLength="100"/></svg>
+      <span>0%</span>
+    </div>
+    <button type="button" aria-label="Go to bottom" data-edge="bottom">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14M6 11l6 6 6-6M12 17V3"/></svg>
+    </button>
+  </div>
   <button class="c2-menu" type="button" data-c2-menu aria-expanded="false" aria-controls="c2-index"><span>Index</span></button>
 </header>
 <div class="c2-index" id="c2-index" hidden>
   <nav aria-label="Chapters (menu)">${CHAPTERS.map(([h, label, n], i) => `<a href="${up}${h}"${i === currentIdx ? ' aria-current="page"' : ''}><span class="cn">${n}</span><span class="cl">${label}</span></a>`).join('')}</nav>
 </div>
-<div class="c2-rail" aria-hidden="true">${CHAPTERS.map((c, i) => `<i${i === currentIdx ? ' class="is-on"' : ''}></i>`).join('')}</div>
 <div class="c2-atmos" aria-hidden="true"></div>`;
 }
 
 // Keep shared styles in sync with every generated page through Pages caches.
 const themeVersion = createHash('sha256').update(fs.readFileSync(path.join(SRC, 'c2.css'))).digest('hex').slice(0, 12);
+const chapterVersion = createHash('sha256').update(fs.readFileSync(path.join(SRC, 'chapter.js'))).digest('hex').slice(0, 12);
 function headFor(original, pageRel, extra = '') {
   const up = depthPrefix(pageRel);
   const title = (original.match(/<title>[\s\S]*?<\/title>/i) || ['<title>Caiyi Shen</title>'])[0];
@@ -99,14 +111,13 @@ ${PROD ? robots : '<meta name="robots" content="noindex">'}
 <link rel="stylesheet" href="${up}${PROD ? 'styles.css' : 'css/layout.css'}">
 <link rel="stylesheet" href="${up}css/c2.css?v=${themeVersion}">
 <script src="${up}${PROD ? 'script.js' : 'js/site.js'}" defer></script>
-<script src="${up}js/chapter.js" defer></script>
+<script src="${up}js/chapter.js?v=${chapterVersion}" defer></script>
 ${extra}
 </head>`;
 }
 
 /* ---------- build each page from main ---------- */
 const contactLinks = `<nav class="reach" aria-label="Contact links">
-      <a href="mailto:seleneshen123@outlook.com">Email</a><span aria-hidden="true">·</span>
       <a href="https://ca1y1.itch.io/" target="_blank" rel="noopener noreferrer">itch.io</a><span aria-hidden="true">·</span>
       <a href="https://github.com/Seleneshen123" target="_blank" rel="noopener noreferrer">GitHub</a>
     </nav>`;
