@@ -1,0 +1,26 @@
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#3b251c;--rust:#903f23;--cream:#fbf5eb;--green:#285345}
+body{color:var(--ink);background:var(--cream);margin:0;font:1.06rem/1.55 system-ui,sans-serif}
+h1,h2,h3,p,ul,ol,dl{margin:0}p+p,li+li{margin-top:.65em}
+a{color:var(--rust);font-weight:650;text-underline-offset:.22em}
+a:hover{text-decoration-thickness:2px}a:focus-visible{outline:3px solid currentcolor;outline-offset:5px}
+.wrap{width:min(1100px,90vw);margin:auto}
+header{background:#37241d;color:#fdf3dc}
+nav,.links,footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+nav{padding:1.15rem 0;border-bottom:1px solid #e0be8647}
+header a{color:#f5d49a}nav a{font-size:.95rem}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:3vw;padding:clamp(2rem,5vw,4rem) 0}
+h1,h2{font:600 clamp(2.4rem,5.4vw,4.6rem)/1.05 Georgia,serif;letter-spacing:-.035em;margin:0 0 1.2rem}
+.hero p{max-width:34rem;color:#f0e3ce}.links{justify-content:flex-start;margin-top:1.55rem;gap:1rem 1.6rem}
+.primary{display:inline-block;background:#f2ce8e;color:#392216;border-radius:.4rem;text-decoration:none;padding:.8rem 1.1rem}.primary:hover{background:#ffe2ae}.primary:focus-visible{outline-color:white}
+.hero img{width:100%;max-height:290px;object-fit:contain;filter:drop-shadow(0 12px 13px #150b0650)}
+section{padding:clamp(1.8rem,4vw,3.2rem) 0;border-bottom:1px solid #cebda7}
+h2{font-size:clamp(1.8rem,3.3vw,2.7rem);color:var(--green)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,5rem)}
+h3,dt{font-weight:700;color:var(--rust);margin-bottom:.3rem} h3{font-size:1.22rem}
+dd{margin:0 0 .95rem}ul,ol{padding-left:1.3em}
+.tip{border-left:4px solid #c18b4d;padding-left:1rem;margin:1.2em 0}
+.amt{font-size:1.25rem;font-weight:650;color:#66341e;margin:0 0 1.1rem}
+footer{font-size:.95rem;padding:1.5rem 0 2rem}footer p{max-width:46rem}
+@media(max-width:760px){.grid,.hero{grid-template-columns:1fr;gap:1.6rem}.hero img{display:none}body{font-size:1rem}.links{gap:1rem}nav a{font-size:.88rem}h1{font-size:clamp(2.1rem,8vw,3.05rem)}}
+@media print{body{background:white;color:black;font-size:10pt}header{background:white;color:black}nav,.links,footer a,.hero img{display:none}.wrap{width:100%}.hero{display:block;padding:0}.hero p{color:black}h1{font-size:23pt}h2{font-size:16pt}h3,.amt{font-size:11pt}section{padding:12pt 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20pt}footer{font-size:9pt}}

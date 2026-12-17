@@ -1,0 +1,34 @@
+﻿COCOA QUEST
+
+Play with four people
+
+Set up a shared screen with the companion. Choose New Game. Four players each take one tray and a paper +1 marker. The four slots stand for products, not rounds. Place a pod in each numbered space on the lid.
+
+No 3D printer? Give each player a pencil and a paper ballot. For each product, write a choice privately. Reveal together and enter the votes on screen. Discuss for up to 90 seconds, then vote again. Each player can spend their +1 once on one product in a final vote.
+
+Sell all four bars and finish with at least 14 G, 2 community points and 2 husk reuse points. Only then do personal goals count. Ask which vote changed and why.
+
+What to print
+
+12 pod parts   Print four each of the base, lid and bean cluster.
+7 box and tray parts   One box base, board lid and organizer, plus four voting trays. The two fit samples are optional.
+124 small pieces   Print the ten batch plates once OR use the single files. Make 16 of each of seven vote tokens, four milk bars, four dark bars and four holders.
+Use millimeters at 100% scale. A 220 × 220 mm bed is recommended for the lid. Try a single set of mating parts first.
+
+Bioplastic token recipe
+
+48 g gelatin, 8 g glycerol and 200 mL water
+Soak the gelatin in the water. An adult gently warms the mixture, stirs in glycerol until smooth and pours it into a separate heat-rated craft mold. Let it cool and dry fully before using the token. Try a small batch first, since pieces may shrink as they dry.
+
+Adults handle all heating and pouring. Do not heat printed parts or use them as hot molds. Keep craft tools separate from food. Do not eat the pieces. Keep small parts away from young children.
+
+Model fermentation
+Put a drop of water on one uncoated red cabbage indicator sample and lemon juice on another. Look for the pink shift on the acidic side. The color models how acidity rises inside a fermenting cocoa bean. No fermentation takes place here.
+
+Turn a bean into a bar
+Open the pod and choose a bar shape. An adult can gently remelt a fresh, uncoated gelatin bean and pour it into a separate heat-rated bar mold. Keep a dry bar ready so play can continue.
+
+Test the idea behind packaging
+The current base contains no cocoa husk. In the game you can sell a bar in husk packaging. What would you have to test before making a real wrapper?
+
+These free prototype files include 29 STLs and two editable OpenSCAD files. Casting molds are separate. A full open-source release is a future goal.
