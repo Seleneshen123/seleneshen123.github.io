@@ -180,7 +180,6 @@
       if (a.pathname.endsWith('/research.html')) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     });
-    document.querySelectorAll('.c2-rail i').forEach((el, i) => el.classList.toggle('is-on', i === 1));
   } else if (onward && tag && /^[a-z0-9-]+$/.test(tag) &&
              document.querySelector('a.chip[data-tag="' + tag + '"]')) {
     const url = '../game-design.html#tag=' + tag;
@@ -188,52 +187,108 @@
     setNext(url, 'Filtered games', 'Return to');
   }
 
+  // The page meter is independent of the optional gesture at the end of a chapter.
+  const dial = document.querySelector('.page-dial');
+  if (!dial) return;
+  const meter = dial.querySelector('.dial-meter');
+  const percent = meter.querySelector('span'), arc = meter.querySelector('.dial-arc');
+  const topButton = dial.querySelector('[data-edge="top"]');
+  const bottomButton = dial.querySelector('[data-edge="bottom"]');
   const link = document.querySelector('[data-next-chapter]');
+  const passive = { passive: true };
+  const range = () => Math.max(0, document.documentElement.scrollHeight - innerHeight);
+  const atEnd = () => range() > 1 && scrollY >= range() - 1;
+  let frame = 0, lastPercent = -1, wasReady = false, arrived = 0;
+  const draw = () => {
+    frame = 0;
+    const max = range(), y = Math.max(0, Math.min(max, scrollY));
+    const top = y <= 1, bottom = max - y <= 1;
+    const value = bottom ? 100 : top ? 0 : Math.min(99, Math.max(1, Math.round(100 * y / max)));
+    if (value !== lastPercent) {
+      lastPercent = value;
+      percent.textContent = value + '%';
+      meter.setAttribute('aria-valuenow', value);
+      arc.style.strokeDashoffset = String(100 - value);
+    }
+    if (topButton.getAttribute('aria-disabled') !== String(top)) topButton.setAttribute('aria-disabled', top);
+    if (bottomButton.getAttribute('aria-disabled') !== String(bottom)) bottomButton.setAttribute('aria-disabled', bottom);
+    if (link && wasReady !== (bottom && max > 1)) {
+      wasReady = bottom && max > 1;
+      arrived = performance.now();
+      link.classList.toggle('is-ready', wasReady);
+      reset();
+    }
+  };
+  const schedule = () => { if (!frame) frame = requestAnimationFrame(draw); };
+  dial.hidden = false;
+  ['scroll', 'resize', 'load', 'pageshow'].forEach(type => addEventListener(type, schedule, passive));
+  if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(document.body);
+  schedule();
+
+  function jump(event) {
+    const button = event.currentTarget;
+    if (button.getAttribute('aria-disabled') === 'true') return;
+    const down = button === bottomButton;
+    // Move the focus origin for keyboard users without adding a history entry.
+    const region = document.querySelector(down ? '.page-foot' : '#main');
+    if (region && event.detail === 0) {
+      const temporary = !region.hasAttribute('tabindex');
+      if (temporary) region.tabIndex = -1;
+      region.focus({preventScroll: true});
+      if (temporary) region.addEventListener('blur', () => region.removeAttribute('tabindex'), {once: true});
+    }
+    window.scrollTo({top: down ? range() : 0, behavior: reduced.matches ? 'instant' : 'smooth'});
+  }
+  topButton.addEventListener('click', jump);
+  bottomButton.addEventListener('click', jump);
+
   if (!link) return;
-  // The footer itself is the control. Contact links stay visible and clickable.
   const chapter = document.querySelector('.c2-nav a[href="' + link.getAttribute('href') + '"]');
   link.querySelector('.onward-label').textContent = 'Next chapter' + (chapter ? ' · ' + chapter.dataset.chapter : '');
   link.insertAdjacentHTML('beforeend', `
-    <span class="continue-action">
-      <span class="gesture"><span>Scroll down or click</span><span>Swipe up or tap</span></span>
-      <span class="down-icon" aria-hidden="true">↓</span>
-    </span>`);
+    <span class="continue-action" aria-hidden="true"><span class="down-icon">↓</span></span>
+    <span class="chapter-track" aria-hidden="true"></span>
+    <span class="chapter-hint" aria-hidden="true"></span>`);
+  const hint = link.querySelector('.chapter-hint');
   const about = document.querySelector('.cover + #about');
-  const gestures = link.querySelectorAll('.gesture span');
-  const atEnd = () => scrollY + innerHeight >= document.documentElement.scrollHeight - 32;
-  const blocked = el => el?.closest?.('object, iframe, video, audio, embed, input, textarea, select, dialog, [contenteditable], [data-no-chapter]') ||
-    document.querySelector('[data-lightbox-root]:not([hidden]), dialog[open]') || (panel && !panel.hidden);
+  const blocked = el => el?.closest?.('object, iframe, video, audio, embed, input, textarea, select, button, summary, dialog, [contenteditable], [data-no-chapter], .reach') ||
+    document.querySelector('[data-lightbox-root]:not([hidden]), dialog[open]') || (panel && !panel.hidden) || document.fullscreenElement;
   const modified = e => e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey;
-  const passive = { passive: true };
-  let wasReady, collecting = false, going = false, sum = 0, idle, pull, coverTimer, coverStart = false;
-  const progress = value => link.style.setProperty('--progress', Math.min(1, Math.max(0, value)));
-  const reset = () => {
-    collecting = false;
+  const settled = () => wasReady && atEnd() && performance.now() - arrived >= 320;
+  let going = false, amount = 0, lastWheel = -Infinity, idle, pending, pull, coverTimer, coverStart = false;
+  const progress = (value, text) => {
+    amount = Math.min(1, Math.max(0, value));
+    link.style.setProperty('--progress', amount);
+    if (hint.textContent !== text) hint.textContent = text;
+  };
+  function reset() {
     clearTimeout(idle);
-    sum = 0;
-    progress(0);
-  };
-  const go = () => {
-    if (going) return;
-    going = true;
-    progress(1);
-    location.assign(link.href);
-  };
-  const update = () => {
-    const ready = atEnd();
-    if (ready !== wasReady) {
-      wasReady = ready;
-      link.classList.toggle('is-ready', ready);
-      gestures[0].textContent = ready ? 'Scroll down or click' : 'Keep scrolling or click';
-      gestures[1].textContent = ready ? 'Swipe up or tap' : 'Keep swiping or tap';
-    }
-    if (!ready && (sum || pull?.end)) { pull = null; reset(); }
-  };
-  addEventListener('scroll', update, passive);
-  addEventListener('resize', update, passive);
-  addEventListener('pageshow', () => { going = false; reset(); update(); });
-  update();
-
+    clearTimeout(pending);
+    pending = null;
+    pull = null;
+    if (amount || hint.textContent) progress(0, '');
+  }
+  // Never navigate from a partial gesture. A short full state leaves time to cancel.
+  function finish() {
+    progress(1, '');
+    clearTimeout(idle);
+    pending = setTimeout(() => {
+      if (!going && settled() && !document.hidden && !blocked(null)) {
+        going = true;
+        location.assign(link.href);
+      } else reset();
+    }, reduced.matches ? 120 : 210);
+  }
+  addEventListener('pageshow', () => {
+    going = false;
+    arrived = performance.now();
+    lastWheel = -Infinity;
+    reset();
+  });
+  addEventListener('pagehide', reset);
+  addEventListener('blur', reset);
+  addEventListener('resize', reset);
+  document.addEventListener('visibilitychange', reset);
   // Complete a short, intentional scroll from the top of the cover. A longer
   // gesture can travel as far as the reader wants. Never pull them back up.
   const cancelCover = () => { clearTimeout(coverTimer); coverStart = false; };
@@ -246,68 +301,64 @@
         about.scrollIntoView({behavior: reduced.matches ? 'instant' : 'smooth'});
     }, 110);
   };
-  addEventListener('pointerdown', cancelCover, passive);
+  // Native keyboard scrolling stays on this page. Enter on the link still works.
+  const cancel = () => { cancelCover(); reset(); };
+  addEventListener('pointerdown', cancel, passive);
+  addEventListener('keydown', cancel);
+  dial.addEventListener('click', cancel);
 
-  // Only count a new gesture near the bottom. Ignore the decelerating tail
-  // of a trackpad fling. A fresh notch or short renewed push responds at once.
-  let last = -Infinity, previous = 0;
+  // Wait for a pause after arrival, then require both distance and sustained input.
+  // Cap each event so a single notch or a large trackpad burst cannot change pages.
   addEventListener('wheel', e => {
-    const now = performance.now(), gap = now - last, prior = previous;
+    const now = performance.now(), gap = now - lastWheel;
+    lastWheel = now;
     const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1;
     const dy = e.deltaY * unit;
-    last = now; previous = dy;
-    if (going || modified(e) || blocked(e.target) || dy <= 0 || Math.abs(e.deltaX) >= e.deltaY) {
-      cancelCover(); reset(); return;
+    if (going || modified(e) || blocked(e.target) || e.deltaY <= 0 || Math.abs(e.deltaX) >= e.deltaY) {
+      cancel(); return;
     }
     if (!wasReady || !atEnd()) {
-      if (sum) reset();
+      if (amount) reset();
       if (about && scrollY <= dy + 2 && gap >= 140) coverStart = true;
       finishCover();
-      collecting = false;
       return;
     }
     cancelCover();
-    const notch = gap >= 60 && dy >= 40 && dy === prior;
-    const renewed = prior >= 0 && prior < 10 && dy >= 16 && dy > prior * 2;
-    if (!collecting && gap < 140 && !notch && !renewed) return;
-    collecting = true;
-    sum += dy;
-    progress(sum / 40);
+    if (!settled() || pending || pull || (!amount && gap < 190)) return;
+    const step = Math.min(dy / 380, amount ? gap / 660 : .2, .25);
+    if (amount + step >= .999) { finish(); return; }
+    progress(amount + step, 'Keep scrolling');
     clearTimeout(idle);
-    idle = setTimeout(reset, 650);
-    if (sum >= 40) go();
+    idle = setTimeout(reset, 1250);
   }, passive);
 
-  // Start at the foot of the page and release to continue. A swipe that
-  // merely reaches the footer cannot turn the page. Pinches and pans cancel.
-  addEventListener('touchstart', e => {
-    cancelCover(); pull = null; reset();
-    if (going || e.touches.length !== 1 || blocked(e.target)) return;
-    const t = e.touches[0];
-    if (atEnd() || (about && scrollY <= 2)) pull = { x: t.clientX, y: t.clientY, end: atEnd() };
-  }, passive);
+  // Start a separate, vertical swipe at the bottom. Drag back or lift early to cancel.
+  const swipeLength = () => Math.max(100, Math.min(144, innerHeight * .16));
   const distance = t => {
     if (!pull || !t) return 0;
     const dy = pull.y - t.clientY;
-    return dy > Math.abs(pull.x - t.clientX) ? dy : 0;
+    return dy > 1.4 * Math.abs(pull.x - t.clientX) ? dy : 0;
   };
-  addEventListener('touchmove', e => {
-    if (pull?.end) progress(distance(e.touches[0]) / 48);
+  addEventListener('touchstart', e => {
+    cancel();
+    if (going || e.touches.length !== 1 || blocked(e.target)) return;
+    const t = e.touches[0], end = settled();
+    if (end || (about && scrollY <= 2)) pull = {x: t.clientX, y: t.clientY, end};
   }, passive);
-  addEventListener('touchcancel', () => { pull = null; reset(); }, passive);
+  addEventListener('touchmove', e => {
+    if (!pull?.end) return;
+    if (e.touches.length !== 1 || !atEnd()) { reset(); return; }
+    const value = distance(e.touches[0]) / swipeLength();
+    progress(value, value >= 1 ? 'Release to continue' : value > 0 ? 'Keep swiping' : '');
+  }, passive);
+  addEventListener('touchcancel', reset, passive);
   addEventListener('touchend', e => {
     if (!pull) return;
     const dy = distance(e.changedTouches[0]), end = pull.end;
-    pull = null; reset();
-    if (blocked(e.target) || e.defaultPrevented) return;
-    if (end && atEnd() && dy >= 48) go();
-    else if (!end && dy >= 40) { coverStart = true; finishCover(); }
+    pull = null;
+    if (blocked(e.target) || e.defaultPrevented) { reset(); return; }
+    if (end && settled() && amount === 1 && dy >= swipeLength()) { finish(); return; }
+    reset();
+    if (!end && dy >= 40) { coverStart = true; finishCover(); }
   }, passive);
-
-  addEventListener('keydown', e => {
-    cancelCover();
-    if (going || e.repeat || modified(e) || blocked(e.target) ||
-        e.target.closest?.('button, summary, [role="button"]')) return;
-    if (atEnd() && ['PageDown', ' ', 'ArrowDown'].includes(e.key)) { e.preventDefault(); go(); }
-  });
 })();
