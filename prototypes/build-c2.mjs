@@ -6,6 +6,7 @@
 // Layout geometry comes from main's styles.css; c2.css re-themes it.
 // The homepage is the only newly authored page (a cinematic cover).
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -75,6 +76,8 @@ function header(pageRel, currentIdx) {
 <div class="c2-atmos" aria-hidden="true"></div>`;
 }
 
+// Keep the film layout and the generated page in sync through Pages caches.
+const themeVersion = createHash('sha256').update(fs.readFileSync(path.join(SRC, 'c2.css'))).digest('hex').slice(0, 12);
 function headFor(original, pageRel, extra = '') {
   const up = depthPrefix(pageRel);
   const title = (original.match(/<title>[\s\S]*?<\/title>/i) || ['<title>Caiyi Shen</title>'])[0];
@@ -94,7 +97,7 @@ ${PROD ? robots : '<meta name="robots" content="noindex">'}
 <link rel="icon" href="${P.relative(P.join(BASE, P.dirname(pageRel)), 'assets/icons/favicon.svg') || 'assets/icons/favicon.svg'}" type="image/svg+xml">
 <link rel="stylesheet" href="${up}css/fonts.css">
 <link rel="stylesheet" href="${up}${PROD ? 'styles.css' : 'css/layout.css'}">
-<link rel="stylesheet" href="${up}css/c2.css">
+<link rel="stylesheet" href="${up}css/c2.css${pageRel === 'projects/cocoa-quest.html' ? '?v=' + themeVersion : ''}">
 <script src="${up}${PROD ? 'script.js' : 'js/site.js'}" defer></script>
 <script src="${up}js/chapter.js" defer></script>
 ${extra}
