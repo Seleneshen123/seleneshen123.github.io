@@ -35,7 +35,7 @@
     cue.className = 'scroll-cue';
     cue.href = '#' + destination.id;
     cue.innerHTML = '<span class="down-icon" aria-hidden="true">↓</span>';
-    cue.append(({ projects: 'Explore projects', featured: 'Explore games', 'two-d': 'View gallery',
+    cue.append(destination.dataset.cue || ({ projects: 'Explore projects', featured: 'Explore games', 'two-d': 'View gallery',
       'cv-education': 'Read text version' })[destination.id]);
     heading.append(cue);
     // Keep the existing CV anchors usable when the HTML version is collapsed.
