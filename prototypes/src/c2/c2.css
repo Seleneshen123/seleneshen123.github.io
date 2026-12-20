@@ -740,37 +740,39 @@ main#main { padding-top: var(--bar); }
   letter-spacing: .08em;
   text-wrap: balance;
 }
-.pg-community .distinctions {
-  display: grid;
-  grid-template-columns: 3fr 2fr;
-  gap: 2rem 6vw;
-  padding-block: clamp(1.75rem, 4.5vh, 3rem);
-}
 .pg-community .group-label { font-size: .875rem; letter-spacing: .14em; }
-.distinctions dl { margin: 0; }
-.distinctions dl > div + div {
-  margin-top: 1rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--line);
+.pg-community .distinctions { padding-block: 0; }
+.distinctions section {
+  display: grid;
+  grid-template-columns: 22% 1fr;
+  column-gap: var(--col-gap);
+  padding-block: clamp(1.3rem, 3.2vh, 2.15rem);
 }
-.distinctions dt { font: 400 clamp(1.35rem, 2vw, 1.8rem)/1.2 var(--font-display); }
-.distinctions dd { text-wrap: pretty; margin: .3rem 0 0; font-size: 1rem; color: var(--ink-soft); }
+.distinctions section + section { border-top: 1px solid var(--line); }
+.pg-community .distinctions h2 { margin: .25rem 0 0; text-wrap: balance; }
+.pg-community .distinctions .group-label + dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 4vw;
+}
+.distinctions dt {
+  font: 400 clamp(1.35rem, 1.8vw, 1.75rem)/1.2 var(--font-display);
+  text-wrap: balance;
+}
+.distinctions dd { text-wrap: pretty; margin: .4rem 0 0; font-size: 1rem; line-height: 1.5; color: var(--ink-soft); }
+.distinctions a { color: var(--accent); text-decoration: underline; }
+.distinctions a:hover { color: var(--ink); }
 .pg-community .centry[id] { scroll-margin-top: calc(var(--bar) + 1rem); }
-@media (min-width: 761px) {
-  .distinctions section, .distinctions dl {
-    display: grid;
-    grid-template-rows: subgrid;
-    grid-row: span 3;
-    row-gap: 0;
-  }
-  .distinctions dl { grid-row: span 2; }
+@media (max-width: 1050px) {
+  .distinctions section { grid-template-columns: 1fr; row-gap: 1rem; }
+  .pg-community .distinctions h2 { margin: 0; }
 }
 @media (max-width: 760px) {
   .pg-community .page-head h1 { font-size: clamp(1.875rem, 9.4vw, 2.5rem); letter-spacing: .04em; }
-  .pg-community .distinctions dl { margin-top: 1rem; }
-  .distinctions dl > div + div { margin-top: .75rem; padding-top: .75rem; }
   .pg-community .page-head { padding-block: 2rem 1.25rem; }
-  .pg-community .distinctions { grid-template-columns: 1fr; padding-block: 1.5rem; gap: 1.5rem; }
+  .pg-community .distinctions .group-label + dl { grid-template-columns: 1fr; }
+  .pg-community .athletics .group-label + dl { row-gap: .8rem; }
   .athletics dl > div { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .25rem 1rem; }
   .athletics dd { margin: 0; }
 }
