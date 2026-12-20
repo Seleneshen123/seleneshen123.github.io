@@ -27,7 +27,7 @@ const copy = (a, b) => { fs.mkdirSync(path.dirname(b), { recursive: true }); fs.
 
 export const CHAPTERS = [
   ['index.html', 'Home', '01'], ['research.html', 'Research', '02'], ['game-design.html', 'Game Design', '03'],
-  ['art.html', '2D & 3D Art', '04'], ['community.html', 'Community & Content', '05'], ['cv.html', 'CV', '06'], ['contact.html', 'Contact', '07'],
+  ['art.html', '2D & 3D Art', '04'], ['community.html', 'Awards & Community', '05'], ['cv.html', 'CV', '06'], ['contact.html', 'Contact', '07'],
 ];
 const chapterOfHref = href => CHAPTERS.findIndex(([h]) => h === href);
 
