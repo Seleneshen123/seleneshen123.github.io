@@ -48,7 +48,7 @@ ${body}
 </main>
 <footer class="foot">
   <p class="foot-k">Correspondence</p>
-  <a class="foot-mail" href="mailto:${site.email}">${site.email}</a>
+  <a class="foot-mail" href="${site.contactUrl}">Contact page</a>
   <nav class="foot-nav" aria-label="Footer">${NAV.slice(1).map(([href, label]) => `<a href="${c.page(href)}">${label}</a>`).join('')}<a href="${site.itch.href}" target="_blank" rel="noopener">itch.io ↗</a></nav>
   <p class="foot-small">© <span data-year>${site.year}</span> ${site.name} · All artwork shown is original work by the artist · <span>Prototype B — Ethereal Fantasy</span></p>
 </footer>
@@ -278,7 +278,7 @@ function contactPage(c) {
   const body = `
 ${chapterHead(c, { roman: 'vi', label: 'Contact', title: 'Write to <em>me</em>', lede: 'For design, research, collaboration and professional opportunities.' })}
 <section class="letter">
-  <a class="letter-mail" href="mailto:${site.email}" data-reveal>${site.email}</a>
+  <a class="letter-mail" href="${site.contactUrl}" data-reveal>Contact page</a>
   <p class="letter-alt" data-reveal>Games are published at <a href="${site.itch.href}" target="_blank" rel="noopener">${site.itch.label}</a>. The <a href="${c.page('cv.html')}">CV</a> is available as a PDF.</p>
 </section>`;
   return layout(c, { title: 'Contact', current: 'contact.html', body });

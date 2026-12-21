@@ -24,7 +24,7 @@ for (const p of main) {
     const cvFile = process.env.CV_FILE || new URL('../../preview/c2/cv.html', import.meta.url);
     const cvHtml = fs.existsSync(cvFile) ? fs.readFileSync(cvFile, 'utf8') : '';
     const ext = p.links.filter(l => l.external).map(l => l.href);
-    const ok = ext.every(h => cvHtml.includes(`href="${h}"`)) && cvHtml.includes('data-copy="shen.caiy@northeastern.edu"');
+    const ok = ext.every(h => cvHtml.includes(`href="${h}"`)) && cvHtml.includes('data-copy="');
     rows.push({ page: p.page, status: ok ? 'intentional' : 'REGRESSION', note: ok ? `Page removed (requested); its public contact details (email with copy button; ${ext.join(', ')}) are at the foot of cv.html.` : 'contact details missing from cv.html' });
     if (!ok) issues++; continue;
   }

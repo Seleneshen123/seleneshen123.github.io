@@ -43,14 +43,14 @@ ${scene ? `<script type="module" src="${c.page('scene.js')}"></script>` : ''}
 </header>
 <div class="index" id="index" role="dialog" aria-label="Index">
   <nav aria-label="Index">${NAV.map(([h, l, d], i) => `<a href="${c.page(h)}"${h === current ? ' aria-current="page"' : ''}><span class="ix-n">${String(i).padStart(2, '0')}</span><span class="ix-t">${l}</span><span class="ix-d">${d}</span></a>`).join('')}</nav>
-  <p class="index-foot"><a href="mailto:${site.email}">${site.email}</a></p>
+  <p class="index-foot"><a href="${site.contactUrl}">Contact page</a></p>
 </div>
 <main id="main">
 ${body}
 </main>
 <footer class="end">
   <p class="end-k">Correspondence</p>
-  <a class="end-mail" href="mailto:${site.email}">${site.email}</a>
+  <a class="end-mail" href="${site.contactUrl}">Contact page</a>
   ${credits([['Curriculum vitae', `<a href="${c.page('cv.html')}">PDF</a>`], ['Games', `<a href="${site.itch.href}" target="_blank" rel="noopener">${site.itch.label}</a>`], ['Artwork', 'Original work by the artist']])}
   <p class="end-small">© <span data-year>${site.year}</span> ${site.name} <span>Prototype C — Cinematic Minimalism</span></p>
 </footer>
@@ -246,7 +246,7 @@ function contactPage(c) {
   const { site } = c.content;
   const body = `
 ${titleCard(c, { part: 'Correspondence', title: 'Contact', lede: 'For design, research, collaboration and professional opportunities.', align: 'is-center' })}
-<section class="finale"><a class="finale-mail" href="mailto:${site.email}" data-reveal>${site.email}</a>
+<section class="finale"><a class="finale-mail" href="${site.contactUrl}" data-reveal>Contact page</a>
 ${credits([['Games', `<a href="${site.itch.href}" target="_blank" rel="noopener">${site.itch.label}</a>`], ['CV', `<a href="${c.page('cv.html')}">PDF &amp; summary</a>`]])}</section>`;
   return layout(c, { title: 'Contact', current: 'contact.html', section: 'Contact', body });
 }

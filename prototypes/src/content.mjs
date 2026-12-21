@@ -13,7 +13,7 @@ export const site = {
     { degree: 'M.S. Game Science and Design', school: 'Northeastern University', period: '09/2025 – 05/2027 (expected)' },
     { degree: 'B.A. Psychology · Certificate in Game Design', school: 'University of Wisconsin–Madison', period: '09/2021 – 08/2024' },
   ],
-  email: 'shen.caiy@northeastern.edu',
+  contactUrl: 'https://seleneshen123.github.io/contact.html',
   itch: { label: 'ca1y1.itch.io', href: 'https://ca1y1.itch.io/' },
   cv: 'assets/cv/caiyi-shen-cv.pdf',
   year: 2026,

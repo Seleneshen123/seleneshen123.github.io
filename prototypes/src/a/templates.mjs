@@ -42,7 +42,7 @@ ${scene ? `<script type="module" src="${c.page('scene.js')}"></script>` : ''}
 </header>
 <div class="menu" id="menu" role="dialog" aria-label="Site index">
   <nav aria-label="Site index (mobile)">${NAV.map(([href, label, n]) => `<a href="${c.page(href)}"${href === current ? ' aria-current="page"' : ''}><span class="mono">${n}</span>${label}</a>`).join('')}</nav>
-  <p class="mono menu-foot">${c.esc(site.email)}</p>
+  <p class="mono menu-foot"><a href="${site.contactUrl}">Contact</a></p>
 </div>
 <aside class="rail" aria-hidden="true"><span class="rail-code mono">${code}</span><span class="rail-track"><span class="rail-fill" data-scroll-progress></span></span></aside>
 <main id="main">
@@ -51,7 +51,7 @@ ${body}
 <footer class="foot">
   <div class="foot-grid">
     <p class="mono foot-label">[ Contact ]</p>
-    <a class="foot-mail" href="mailto:${site.email}">${site.email}</a>
+    <a class="foot-mail" href="${site.contactUrl}">Contact page</a>
     <ul class="foot-links mono" role="list">
       <li><a href="${c.page('cv.html')}">CV / PDF</a></li>
       <li><a href="${site.itch.href}" rel="noopener" target="_blank">itch.io ↗</a></li>
@@ -341,8 +341,8 @@ function contactPage(c) {
   const body = `
 ${pageHead(c, { n: '06', label: 'Contact', title: 'Contact', lede: 'For design, research, collaboration and professional opportunities.' })}
 <section class="block contact">
-  <a class="contact-mail display" href="mailto:${site.email}" data-reveal>${site.email}</a>
-  <dl class="spec mono" data-reveal><div><dt>Email</dt><dd><a href="mailto:${site.email}">${site.email}</a></dd></div><div><dt>Games</dt><dd><a href="${site.itch.href}" target="_blank" rel="noopener">${site.itch.label} ↗</a></dd></div><div><dt>CV</dt><dd><a href="${c.page('cv.html')}">PDF & summary</a></dd></div></dl>
+  <a class="contact-mail display" href="${site.contactUrl}" data-reveal>Contact page</a>
+  <dl class="spec mono" data-reveal><div><dt>Contact</dt><dd><a href="${site.contactUrl}">Contact page</a></dd></div><div><dt>Games</dt><dd><a href="${site.itch.href}" target="_blank" rel="noopener">${site.itch.label} ↗</a></dd></div><div><dt>CV</dt><dd><a href="${c.page('cv.html')}">PDF & summary</a></dd></div></dl>
 </section>`;
   return layout(c, { title: 'Contact', code: 'CT-06', current: 'contact.html', body });
 }
