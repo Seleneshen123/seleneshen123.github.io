@@ -143,6 +143,7 @@ export function buildCardGeometry({ thickness = 0.011, bevel = 0.0028 } = {}) {
 
 /* ---------- particles ---------- */
 const PARTICLE_VS = /* glsl */`
+uniform float uDustX;
 attribute vec4 aSeed;
 uniform float uTime, uPR, uSize, uOpacity, uFocus, uDof, uSpeed, uIntro, uMaxSize;
 uniform vec3 uExtent, uOffset; uniform int uMode; uniform vec2 uBeam;
@@ -178,7 +179,7 @@ void main(){
   float a = uOpacity * tw / (1.0 + coc * coc * 7.0);
   if (uMode == 2) {            // brighter inside the beam cone
     float rad = mix(uBeam.x, uBeam.y, clamp(0.5 - p.y / max(uExtent.y, 0.001), 0.0, 1.0));
-    float d = length(p.xz - uOffset.xz);
+    float d = length(p.xz - uOffset.xz - vec2(uDustX, 0.0));
     a *= 0.03 + 0.97 * smoothstep(rad, rad * 0.3, d);
   }
   vAlpha = a * smoothstep(0.08, 0.6, dist);
@@ -214,7 +215,7 @@ function makeParticles(layer, dprRef) {
       uTime: { value: 0 }, uPR: dprRef, uSize: { value: layer.size }, uOpacity: { value: layer.opacity },
       uFocus: { value: layer.focus ?? 5 }, uDof: { value: layer.dof ?? 0.25 }, uSpeed: { value: layer.speed ?? 1 },
       uIntro: { value: 1 }, uMaxSize: { value: layer.maxSize ?? 48 }, uExtent: { value: new THREE.Vector3(...layer.extent) },
-      uOffset: { value: new THREE.Vector3(...(layer.offset || [0, 0, 0])) }, uMode: { value: layer.mode ?? 0 },
+      uDustX: { value: 0 }, uOffset: { value: new THREE.Vector3(...(layer.offset || [0, 0, 0])) }, uMode: { value: layer.mode ?? 0 },
       uBeam: { value: new THREE.Vector2(...(layer.beam || [0.3, 1.2])) }, uColor: { value: new THREE.Color(layer.color) },
     },
   });
@@ -348,7 +349,7 @@ export async function mountScene(root, theme) {
     const count = Math.round(l.count * (mobile() ? (l.mobileScale ?? 0.45) : 1));
     const p = makeParticles({ ...l, count }, dprRef); (l.space === 'rig' ? rig : scene).add(p); return p;
   });
-  const extras = theme.extras ? theme.extras({ THREE, scene, rig, cardPivot, camera, theme }) : {};
+  const extras = theme.extras ? theme.extras({ THREE, scene, rig, cardPivot, camera, renderer, theme, cardUniforms }) : {};
 
   // Post-processing.
   let composer = null, grade = null, bloom = null;
