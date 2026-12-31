@@ -2,7 +2,7 @@
 // and float are carried over unchanged from the approved Direction C scene
 // (tag c-scene-checkpoint). Changes: the card now uses the neutral-grey base
 // texture with a holographic foil material, and the name is lit in sync.
-import { mountScene, ease } from './tarot-engine-c2.js';
+// The cover entry point mounts the scene. The foil lab also imports this theme.
 
 const lerp = (a, b, t) => a + (b - a) * t;
 const clamp01 = v => Math.min(1, Math.max(0, v));
@@ -88,7 +88,7 @@ export const theme = {
     let done = false;
     const M0 = 4;            // mask edge just above the cap height: letters begin to show at once
     if (cover) document.documentElement.classList.add('tl-driven');
-    return { update(st, k, T) {
+    return { beam, pool, update(st, k, T) {
       const p = clamp01(T / REVEAL);
       const a = reducedMQ.matches ? 1 : introEase(p);
       const an = reducedMQ.matches ? 1 : nameEase(p);
@@ -107,19 +107,3 @@ export const theme = {
     } };
   },
 };
-
-const root = import.meta.url.includes('?lab') ? null : document.querySelector('.cover .stage');
-const lit = () => document.documentElement.classList.add('scene-lit');
-if (root) {
-  // The name is lit as the spotlight comes up (~0.5 s after the scene is live).
-  mountScene(root, theme).then(r => { if (!r) { document.documentElement.classList.remove('tl-driven'); lit(); } })
-    .catch(err => { console.warn('Tarot scene unavailable, showing artwork image.', err); root.classList.add('no-webgl'); document.documentElement.classList.remove('tl-driven'); lit(); });
-  // Depth: the name drifts against the pointer, opposite to the camera parallax.
-  const cover = document.querySelector('.cover');
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) addEventListener('pointermove', e => {
-    if (e.pointerType !== 'mouse') return;
-    cover.style.setProperty('--px', ((e.clientX / innerWidth) * 2 - 1).toFixed(3));
-    cover.style.setProperty('--py', ((e.clientY / innerHeight) * 2 - 1).toFixed(3));
-  }, { passive: true });
-} else if (!import.meta.url.includes('?lab')) lit();
-if (!import.meta.url.includes('?lab')) setTimeout(lit, 6000); // never leave the name hidden

@@ -17,8 +17,10 @@
 <script src="js/chapter.js?v=115975cc88d3" defer></script>
 <script>document.documentElement.classList.add('js-anim');try{var gc=document.createElement('canvas');if(gc.getContext('webgl2')||gc.getContext('webgl'))document.documentElement.classList.add('gl')}catch(e){}</script>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
-<script type="module" src="js/scene.js"></script>
-<link rel="modulepreload" href="js/tarot-engine-c2.js">
+<link rel="stylesheet" href="css/deck.css?v=cd1e849f985f">
+<script type="module" src="js/chapter-deck.js?v=cd1e849f985f"></script>
+<link rel="modulepreload" href="js/scene.js?v=cd1e849f985f">
+<link rel="modulepreload" href="js/tarot-engine-c2.js?v=cd1e849f985f">
 <link rel="modulepreload" href="vendor/three/three.module.js">
 <link rel="modulepreload" href="vendor/three/three.core.js">
 <link rel="preload" as="image" href="textures/tarot-base-neutral.webp">
@@ -55,6 +57,14 @@
   <div class="cover-meta">
     <p class="cover-role"><span>Game Designer</span><i>·</i><span>Player Experience Researcher</span><i>·</i><span>Artist</span></p>
   </div>
+  <button type="button" id="spread" disabled aria-expanded="false" aria-controls="choices">Explore work</button>
+  <nav id="choices" aria-label="Choose a chapter" data-no-chapter inert>
+    <p>Choose a chapter</p>
+    <a href="game-design.html">Game Design</a>
+    <a href="research.html">Research</a>
+    <a href="art.html">2D &amp; 3D Art</a>
+    <button type="button" id="return">←　Back to cover</button>
+  </nav>
   <a class="cover-credit" href="projects/generate-deeplight-games.html#tarot-card">Tarot card<br>original artwork · Deeplight Games</a>
   <a class="c2-next" href="#about"><span class="down-icon" aria-hidden="true">↓</span><span><span class="nt">About me</span><span class="gesture"><span>Scroll or click</span><span>Swipe up or tap</span></span></span></a>
   </div>
