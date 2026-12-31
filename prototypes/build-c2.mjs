@@ -88,6 +88,12 @@ function header(pageRel, currentIdx) {
 }
 
 // Keep shared styles in sync with every generated page through Pages caches.
+// Keep the cover modules and their shader uniforms in the same browser cache generation.
+const deckHash = createHash('sha256');
+for (const name of ['deck.css', 'chapter-deck.js', 'scene.js', 'tarot-engine-c2.js']) {
+  deckHash.update(fs.readFileSync(path.join(SRC, name)));
+}
+const deckVersion = deckHash.digest('hex').slice(0, 12);
 const themeVersion = createHash('sha256').update(fs.readFileSync(path.join(SRC, 'c2.css'))).digest('hex').slice(0, 12);
 const chapterVersion = createHash('sha256').update(fs.readFileSync(path.join(SRC, 'chapter.js'))).digest('hex').slice(0, 12);
 function headFor(original, pageRel, extra = '') {
@@ -189,7 +195,7 @@ ${body.trim()}
 /* ---------- cover (home) ---------- */
 const { cover } = await import('./src/c2/cover.mjs');
 const mainIndex = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');   // main's own title and description
-write(path.join(OUT, 'index.html'), cover({ contactLinks, assets: PROD ? 'assets/' : '../../assets/', header: header('index.html', 0), head: x => headFor(mainIndex, 'index.html', x) }));
+write(path.join(OUT, 'index.html'), cover({ deckVersion, contactLinks, assets: PROD ? 'assets/' : '../../assets/', header: header('index.html', 0), head: x => headFor(mainIndex, 'index.html', x) }));
 built++;
 
 /* ---------- static runtime ---------- */
@@ -198,9 +204,10 @@ if (!PROD) {
   copy(path.join(ROOT, 'script.js'), path.join(OUT, 'js/site.js'));               // main's behaviour: filters, lightbox, video, copy
   for (const f of fs.readdirSync(path.join(SRC, 'lab'))) copy(path.join(SRC, 'lab', f), path.join(OUT, 'lab', f));   // dev-only foil lab
 }
-for (const f of ['c2.css']) copy(path.join(SRC, f), path.join(OUT, 'css', f));
-for (const f of ['chapter.js', 'scene.js', 'tarot-engine-c2.js']) {
+for (const f of ['c2.css', 'deck.css']) copy(path.join(SRC, f), path.join(OUT, 'css', f));
+for (const f of ['chapter.js', 'scene.js', 'tarot-engine-c2.js', 'chapter-deck.js']) {
   let js = fs.readFileSync(path.join(SRC, f), 'utf8');
+  if (f === 'chapter-deck.js') js = js.replaceAll('__DECK_VERSION__', deckVersion);
   if (PROD && f === 'scene.js') js = js.split("'../../../assets/").join("'../assets/");
   // Production: the QA freeze hook (?freeze=<s>) is disabled and its comment removed.
   if (PROD && f === 'tarot-engine-c2.js') js = js.replace("parseFloat(new URLSearchParams(location.search).get('freeze'))", 'NaN').replace(/ *\/\/ QA only: \?freeze=.*\n/, '');
@@ -215,6 +222,13 @@ if (PROD) {
 const threeFiles = ['build/three.module.js', 'build/three.core.js', 'examples/jsm/postprocessing/EffectComposer.js', 'examples/jsm/postprocessing/RenderPass.js', 'examples/jsm/postprocessing/UnrealBloomPass.js', 'examples/jsm/postprocessing/ShaderPass.js', 'examples/jsm/postprocessing/OutputPass.js', 'examples/jsm/postprocessing/MaskPass.js', 'examples/jsm/postprocessing/Pass.js', 'examples/jsm/shaders/CopyShader.js', 'examples/jsm/shaders/LuminosityHighPassShader.js', 'examples/jsm/shaders/OutputShader.js', 'examples/jsm/environments/RoomEnvironment.js'];
 for (const f of threeFiles) copy(path.join(NM, 'three', f), path.join(OUT, 'vendor/three', f.replace(/^build\//, '').replace(/^examples\/jsm\//, 'addons/')));
 copy(path.join(NM, 'three/LICENSE'), path.join(OUT, 'vendor/three/LICENSE'));
+// Only the cover loads the two deck faces. Ship the corresponding OFL licenses.
+for (const [name, weight] of [['cormorant-garamond', 600], ['grenze-gotisch', 400]]) {
+  const dir = path.join(NM, '@fontsource', name);
+  const file = `${name}-latin-${weight}-normal.woff2`;
+  copy(path.join(dir, 'files', file), path.join(OUT, 'fonts', file));
+  copy(path.join(dir, 'LICENSE'), path.join(OUT, 'fonts', name + '-LICENSE.txt'));
+}
 // fonts (SIL OFL 1.1)
 const fonts = [['Tenor Sans', '@fontsource/tenor-sans', 'tenor-sans-latin-400-normal.woff2', '400'], ['Geist', '@fontsource-variable/geist', 'geist-latin-wght-normal.woff2', '100 900'], ['Geist Mono', '@fontsource-variable/geist-mono', 'geist-mono-latin-wght-normal.woff2', '100 900']];
 let css = '/* Self-hosted fonts, SIL Open Font License 1.1 (Fontsource) */\n';

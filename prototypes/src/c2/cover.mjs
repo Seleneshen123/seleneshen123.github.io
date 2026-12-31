@@ -1,12 +1,14 @@
 // The homepage: a cinematic cover, not a summary of the portfolio.
 // Name, identity, one-line introduction, the tarot scene, navigation and the
 // way on to chapter 02.
-export function cover({ contactLinks, header, head, assets = '../../assets/' }) {
+export function cover({ deckVersion, contactLinks, header, head, assets = '../../assets/' }) {
   const tarot = assets + 'projects/generate-deeplight-games/tarot-card-design-v2-tight-758.webp';
   const extra = `<script>document.documentElement.classList.add('js-anim');try{var gc=document.createElement('canvas');if(gc.getContext('webgl2')||gc.getContext('webgl'))document.documentElement.classList.add('gl')}catch(e){}</script>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
-<script type="module" src="js/scene.js"></script>
-<link rel="modulepreload" href="js/tarot-engine-c2.js">
+<link rel="stylesheet" href="css/deck.css?v=${deckVersion}">
+<script type="module" src="js/chapter-deck.js?v=${deckVersion}"></script>
+<link rel="modulepreload" href="js/scene.js?v=${deckVersion}">
+<link rel="modulepreload" href="js/tarot-engine-c2.js?v=${deckVersion}">
 <link rel="modulepreload" href="vendor/three/three.module.js">
 <link rel="modulepreload" href="vendor/three/three.core.js">
 <link rel="preload" as="image" href="textures/tarot-base-neutral.webp">
@@ -24,6 +26,14 @@ ${header}
   <div class="cover-meta">
     <p class="cover-role"><span>Game Designer</span><i>·</i><span>Player Experience Researcher</span><i>·</i><span>Artist</span></p>
   </div>
+  <button type="button" id="spread" disabled aria-expanded="false" aria-controls="choices">Explore work</button>
+  <nav id="choices" aria-label="Choose a chapter" data-no-chapter inert>
+    <p>Choose a chapter</p>
+    <a href="game-design.html">Game Design</a>
+    <a href="research.html">Research</a>
+    <a href="art.html">2D &amp; 3D Art</a>
+    <button type="button" id="return">←　Back to cover</button>
+  </nav>
   <a class="cover-credit" href="projects/generate-deeplight-games.html#tarot-card">Tarot card<br>original artwork · Deeplight Games</a>
   <a class="c2-next" href="#about"><span class="down-icon" aria-hidden="true">↓</span><span><span class="nt">About me</span><span class="gesture"><span>Scroll or click</span><span>Swipe up or tap</span></span></span></a>
   </div>

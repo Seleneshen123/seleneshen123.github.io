@@ -1,0 +1,337 @@
+/* Additional typography and controls for the home chapter only. */
+@font-face {
+  font-family: Cormorant;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../fonts/cormorant-garamond-latin-600-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: Grenze;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/grenze-gotisch-latin-400-normal.woff2') format('woff2');
+}
+.cover #spread,
+.cover #return {
+  font: 450 1rem/1.1 var(--font-sans);
+  border: none;
+  cursor: pointer;
+  background: none;
+  color: var(--accent);
+  letter-spacing: 0.025em;
+  position: absolute;
+  left: 50%;
+  translate: -50% -50%;
+  min-height: 44px;
+  padding: 0.55rem 1rem;
+  white-space: nowrap;
+}
+.cover #spread {
+  top: 80.6%;
+  opacity: 0;
+  transition: opacity 0.32s;
+}
+.cover #spread::after {
+  content: '';
+  display: inline-block;
+  width: 0.48em;
+  height: 0.48em;
+  border-top: 1.5px solid;
+  border-right: 1.5px solid;
+  rotate: 45deg;
+  margin-left: 0.65rem;
+  vertical-align: 0.08em;
+  transition: transform 0.23s;
+}
+.cover #spread:hover::after {
+  transform: translate(2px, -2px);
+}
+.cover #spread:hover,
+.cover #return:hover {
+  color: white;
+}
+.scene-lit .cover:not(.choosing) #spread:enabled {
+  opacity: 1;
+}
+.cover:not(.choosing) #spread:enabled::before {
+  content: '';
+  position: absolute;
+  bottom: calc(50% + 18svh);
+  width: 21svh;
+  height: 40svh;
+  left: 50%;
+  translate: -50% 0;
+}
+.cover.choosing #spread {
+  pointer-events: none;
+}
+.cover.choosing .cover-meta,
+.cover.choosing .cover-name,
+.cover.choosing .cover-credit {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+.cover .cover-name {
+  transition: opacity 0.3s;
+}
+#choices {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.choosing #choices {
+  opacity: 1;
+  transition: opacity 0.35s 0.35s;
+}
+.cover #choices a {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--cw);
+  height: var(--ch);
+  translate: -50% -50%;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 0;
+}
+#choices p {
+  font: 500 0.9rem var(--font-mono);
+  letter-spacing: 0.18em;
+  color: var(--accent);
+  text-transform: uppercase;
+  position: absolute;
+  top: 16.7%;
+  left: 50%;
+  translate: -50% -50%;
+  white-space: nowrap;
+  margin: 0;
+}
+.cover #return {
+  top: 79.7%;
+}
+.choosing #choices :is(a, button) {
+  pointer-events: auto;
+  outline-offset: 6px;
+}
+#choices a:focus-visible {
+  outline: 2px solid var(--accent);
+}
+.cover.departing #choices {
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.cover.flat.choosing .stage {
+  opacity: 0.18;
+}
+.flat #choices {
+  display: grid;
+  place-content: center;
+  gap: 0.8rem;
+}
+.cover.flat #choices a {
+  position: static;
+  translate: 0;
+  display: block;
+  width: auto;
+  height: auto;
+  font: 1.65rem var(--font-display);
+  padding: 0.65em;
+  text-align: center;
+  border-bottom: 1px solid #c8b87a55;
+  border-radius: 0;
+}
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .cover #spread {
+    top: 82%;
+  }
+  .cover:not(.choosing) #spread:enabled::before {
+    bottom: calc(50% + 34svh);
+    height: 33svh;
+    width: 18svh;
+  }
+  .cover:not(.flat) #choices a {
+    font: 400 clamp(0.84rem, 3.6vw, 1.12rem) var(--font-sans);
+    color: var(--ink);
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    white-space: nowrap;
+    width: 31%;
+    height: calc(var(--ch) + 7%);
+    margin-top: 4svh;
+  }
+  .cover #return {
+    top: 76%;
+  }
+}
+@media (max-height: 680px) {
+  .cover #spread {
+    top: 79.8%;
+  }
+  .cover #return {
+    top: 78%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cover #choices,
+  .cover #spread,
+  .cover .cover-name {
+    transition: none;
+  }
+}
+
+@media (max-height: 660px) and (max-width: 760px) {
+  .cover #spread {
+    top: 80.8%;
+    font-size: 0.9rem;
+  }
+  .cover:not(.flat) #choices a {
+    margin-top: 3.8svh;
+  }
+  .cover #return {
+    top: 77.3%;
+  }
+}
+@media (max-height: 635px) and (min-width: 761px) and (min-aspect-ratio: 1/1) {
+  .cover #spread {
+    top: 79.3%;
+  }
+}
+#spread:focus:not(:focus-visible) {
+  outline: 0;
+}
+#spread:not([aria-expanded='true']):not(:disabled) {
+  pointer-events: auto;
+}
+#spread[disabled],
+html:not(.scene-lit) .cover #spread {
+  pointer-events: none;
+  visibility: hidden;
+}
+/* Reserve the space above the deck while a card is lifted. */
+#choices p {
+  transition: opacity 0.18s;
+}
+.cover:not(.flat) #choices:has(a:is(:hover, :focus-visible)) p {
+  opacity: 0;
+}
+@media (min-width: 761px) and (min-aspect-ratio: 1/1) {
+  .cover:not(.flat) #choices a:hover::before {
+    content: '';
+    position: absolute;
+    inset: -4% -6% -19%;
+  }
+  .cover:not(.flat) #choices p {
+    top: max(calc(var(--bar) + 1.4rem), 15%);
+  }
+}
+@media (max-height: 670px) and (max-width: 760px) {
+  .cover:not(.flat) #choices a {
+    margin-top: 2.5svh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cover #choices p {
+    transition: none;
+  }
+}
+@media (min-width: 761px) and (aspect-ratio>1/1) {
+  .cover .cover-name .w1 {
+    right: calc(50% + 17.2vh);
+  }
+  .cover .cover-name .w2 {
+    left: calc(50% + 17.2vh);
+  }
+}
+.cover:not(.choosing) #spread:enabled::before {
+  width: 30svh;
+  height: 42svh;
+  bottom: calc(50% + 17svh);
+}
+.cover:not(.flat) #choices a {
+  font-size: 0;
+}
+.cover:not(.flat) #choices a.tiny::after {
+  content: attr(data-caption);
+  display: block;
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  top: calc(100% - 1rem);
+  width: 99%;
+  font: 450 clamp(12px, 3.25vw, 15px) / 1.27 var(--font-sans);
+  white-space: normal;
+  text-align: center;
+  color: var(--ink);
+  text-wrap: balance;
+}
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .cover:not(.choosing) #spread:enabled::before {
+    width: 29svh;
+    height: 36svh;
+    bottom: calc(50% + 32svh);
+  }
+}
+@media (max-height: 650px) and (max-width: 760px) {
+  .cover:not(.flat) #choices a.tiny::after {
+    top: calc(100% - 1.4rem);
+  }
+  .cover #return {
+    top: 79.3%;
+  }
+}
+@media (max-height: 650px) and (max-width: 760px) {
+  .cover:not(.flat) #choices a.tiny::after {
+    top: calc(100% - 0.66rem);
+  }
+}
+.cover:not(.flat) #choices a.tiny::after {
+  font-family: Grenze, serif;
+  font-size: clamp(14px, 3.7vw, 17px);
+  line-height: 1.08;
+  opacity: var(--print, 0);
+}
+#arrival {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  z-index: 10;
+  pointer-events: none;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% -20%, #303032 0%, #0a0b0d 54%);
+  transform: translateY(calc((1 - var(--rise, 0)) * 100%));
+  padding-top: var(--bar);
+}
+.departing #arrival {
+  visibility: visible;
+}
+#arrival:before {
+  content: '';
+  height: 1px;
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  background: linear-gradient(90deg, transparent, #d9b77b, transparent);
+}
+.intro-band {
+  width: var(--shell);
+  margin: auto;
+  padding-top: 2em;
+  border-top: 1px solid var(--line);
+}
+.cover.departing .c2-next {
+  visibility: hidden;
+}
+.cover.departing #choices,
+.cover.departing #choices * {
+  pointer-events: none;
+}
+.cover.departing #arrival {
+  background: radial-gradient(ellipse at 50% -30%, #2b2b2c, #0a0b0d 59%);
+}
+.cover.departing .intro-band {
+  opacity: var(--nav, 0);
+}
