@@ -335,3 +335,26 @@ html:not(.scene-lit) .cover #spread {
 .cover.departing .intro-band {
   opacity: var(--nav, 0);
 }
+
+/* Keep the same cue on the poster when WebGL is unavailable. */
+.cover.flat:not(.choosing) .stage.no-webgl::after {
+  content: 'Click here';
+  position: absolute;
+  top: 55.7%;
+  left: 50%;
+  translate: -50% -50%;
+  color: #352515;
+  font: 600 2.8svh/1 Cormorant, serif;
+  pointer-events: none;
+}
+@media (pointer: coarse) {
+  .cover.flat:not(.choosing) .stage.no-webgl::after {
+    content: 'Tap here';
+  }
+}
+@media (max-width: 760px) {
+  .cover.flat:not(.choosing) .stage.no-webgl::after {
+    top: 43.6%;
+    font-size: 2.4svh;
+  }
+}
