@@ -21,9 +21,11 @@ let target = false,
   nav;
 const focus = [0, 0, 0],
   keyfocus = () => links.indexOf(document.activeElement);
+let refreshStill;
 function toggle(open, keyboard = false) {
   if (chosen !== -1) return;
   target = open;
+  if (reduced.matches) refreshStill?.();
   hover = -1;
   opener.setAttribute('aria-expanded', open);
   cover.classList.toggle('choosing', open);
@@ -283,6 +285,35 @@ const stack = [
   [0, 0, 0, -0.042],
   [0.09, -0.077, -0.106, -0.103],
 ];
+// The prompt is part of the front card. The existing Explore work button
+// already covers the whole stack and handles taps, clicks and keyboard input.
+function coverPrompt(THREE) {
+  const touch = matchMedia('(pointer: coarse)');
+  const canvas = document.createElement('canvas');
+  canvas.width = 768;
+  canvas.height = 192;
+  const ctx = canvas.getContext('2d');
+  const map = new THREE.CanvasTexture(canvas);
+  map.colorSpace = THREE.SRGBColorSpace;
+  map.anisotropy = 4;
+  function paint() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.textAlign = 'center';
+    ctx.font = '600 146px Cormorant, serif';
+    ctx.fillStyle = '#352515';
+    ctx.fillText(touch.matches ? 'Tap here' : 'Click here', 384, 141, 707);
+    map.needsUpdate = true;
+    if (reduced.matches) refreshStill?.();
+  }
+  paint();
+  fontsReady.then(paint);
+  touch.addEventListener('change', paint);
+  const ink = new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false, toneMapped: false });
+  const prompt = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 0.2), ink);
+  prompt.position.set(0, -0.666, 0.012);
+  prompt.renderOrder = 2;
+  return prompt;
+}
 function augment(ctx) {
   const { THREE, rig, cardPivot, camera, renderer, cardUniforms } = ctx;
   const orig = theme.extras(ctx),
@@ -291,6 +322,8 @@ function augment(ctx) {
   const maps = mat.iridescenceMap
     ? { base: mat.map.image, surface: mat.roughnessMap.image, foil: mat.iridescenceMap.image }
     : null;
+  const prompt = coverPrompt(THREE);
+  main.add(prompt);
   const key = ctx.scene.children.find((x) => x.isSpotLight);
   const motes = ctx.scene.children.find((x) => x.isPoints && x.material.uniforms?.uMode?.value === 2);
   let spotlight = 0;
@@ -328,6 +361,11 @@ function augment(ctx) {
       dt = Math.min(chosen === -1 ? 0.12 : 1.42, (now - last) / 1000);
       last = now;
       run = reduced.matches ? 0 : clamp(run + ((target ? 1 : -1) * dt) / 0.74);
+      // Leave the plaque clear before the chapter descriptions appear.
+      prompt.material.opacity = reduced.matches
+        ? Number(!target)
+        : smooth((t - theme.intro.revealEnd) / 0.3) * (1 - smooth(run / 0.2));
+      prompt.visible = prompt.material.opacity > 0;
       cardPivot.rotation.z += stack[1][3];
       const motion = cardPivot.rotation.clone(),
         base = cardPivot.position.clone();
@@ -477,6 +515,12 @@ mountScene(stage, { ...theme, extras: augment })
   .then((r) => {
     if (!r) fallback();
     else {
+      // Reduced motion renders one frame at a time. Refresh when the legend changes.
+      refreshStill = () => {
+        if (!r.state.visible || document.hidden) return;
+        r.stop();
+        r.start();
+      };
       if (reduced.matches) {
         cover.classList.add('flat');
         document.documentElement.classList.add('scene-lit');
